@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;background:#F7F6F2}a{color:#1E63D6}a:hover{color:#16181C}@keyframes camry-pulse{0%,100%{opacity:.15}50%{opacity:1}}@keyframes camry-packet{0%{left:0%}100%{left:98%}}</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%" data-uneditable="">
+
+<!-- 01 COVER -->
+<section data-label="Cover" data-speaker-notes="Camry AI — on-premise AI infrastructure for African enterprises. Pre-seed, $500K. A product of Ajian Labs." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:120px 160px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:36px">
+    <svg viewBox="0 0 100 100" width="110" height="110"><rect x="28" y="0" width="72" height="20" fill="#16181C"></rect><rect x="0" y="0" width="20" height="20" fill="#1E63D6"></rect><rect x="0" y="28" width="20" height="44" fill="#16181C"></rect><rect x="0" y="80" width="20" height="20" fill="#16181C"></rect><rect x="28" y="80" width="72" height="20" fill="#16181C"></rect></svg>
+    <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:104px;letter-spacing:-0.03em;line-height:1">camry</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:36px">
+    <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:100px;line-height:1.05;letter-spacing:-0.02em;max-width:1500px">AI that works where the cloud doesn't.</h1>
+    <p style="margin:0;font-size:40px;color:rgba(22,24,28,.8);font-weight:400">Plug-and-play on-premise AI infrastructure for African organizations. Runs on a private network for the entire team, paid once, owned for life.</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.06em">
+    <span style="display:flex;flex-direction:column;gap:10px;color:rgba(22,24,28,.78)"><span>PRE-SEED · 2026 · FRANCIS IGBRIKI &amp; AMFORD DAMILOLA</span><span>A PRODUCT OF AJIAN LABS</span></span>
+    <span style="color:#16181C;white-space:nowrap">INTELLIGENCE, ON-PREMISE.</span>
+  </div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section data-label="Problem" data-speaker-notes="One problem, one buyer: African enterprises with sensitive data cannot build on cloud AI. Confidentiality and sovereignty, cost uncertainty, and no in-house alternative." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:80px 160px 108px;display:flex;flex-direction:column;gap:32px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:54px;line-height:1.08;letter-spacing:-0.01em;max-width:1650px">African organizations don't own their intelligence, they rent it from abroad.</h1>
+  <p style="margin:0;font-size:24px;color:rgba(22,24,28,.85);line-height:1.3;max-width:1650px">The infrastructure that powers AI is entirely externalized. Accessing intelligence means depending on foreign policies, renting through cloud services in a currency and a jurisdiction you don't control, and using tools that stop working the moment the connection drops. Confidential data, contracts, patient records, client files, leaves the building to reach servers governed by someone else's rules.</p>
+  <div style="display:flex;gap:36px;flex:1;align-items:stretch">
+    <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:30px 36px 26px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">01 / EXTERNAL DEPENDENCE</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:32px;font-weight:700;color:#1E63D6;line-height:1.05">FOREIGN RULES</span>
+      <p style="margin:0;font-size:24px;color:rgba(22,24,28,.9);line-height:1.28;flex:1">The infrastructure behind AI sits abroad. Access depends on foreign policy, foreign pricing, and a currency an African business doesn't earn. FX swings can double the real cost overnight.</p>
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">FOREIGN INFRASTRUCTURE &amp; POLICY</span>
+    </div>
+    <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:30px 36px 26px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">02 / NO PRIVACY</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:32px;font-weight:700;color:#16181C;line-height:1.05">EVERYTHING LEAVES</span>
+      <p style="margin:0;font-size:24px;color:rgba(22,24,28,.9);line-height:1.28;flex:1">Every prompt, file, and record leaves the building for a foreign server. Client files, patient records, financials. 35+ African countries now enforce data protection laws against exactly this.</p>
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">DATA LEAVES THE BUILDING</span>
+    </div>
+    <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:30px 36px 26px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">03 / FRAGILE ACCESS</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:32px;font-weight:700;color:#16181C;line-height:1.05">$/USE</span>
+      <p style="margin:0;font-size:24px;color:rgba(22,24,28,.9);line-height:1.28;flex:1">Tools stop working the moment the connection drops. Usage-based billing means you never know the invoice until it arrives, and a busy month blows the budget.</p>
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">BREAKS WITH CONNECTIVITY · UNPREDICTABLE COST</span>
+    </div>
+  </div>
+  <div style="background:#EAE7DE;border-radius:10px;padding:16px 40px;display:flex;align-items:center;gap:24px">
+    <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.08em;color:rgba(22,24,28,.72);white-space:nowrap">RESULT →</span>
+    <span style="font-size:24px;color:#16181C">African businesses are renting intelligence forever, in a currency they don't earn, with data they can't protect.</span>
+  </div>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">02 / 16</div>
+</section>
+
+<!-- 03 ACCELERANT -->
+<section data-label="Accelerant" data-speaker-notes="Regulation closes the cloud door; weak infrastructure keeps it shut. 35+ countries enforcing data laws — and even where cloud is legal, it is not dependable." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:80px 160px 88px;display:grid;grid-template-columns:1.05fr 600px;column-gap:90px;row-gap:32px;grid-template-rows:auto 1fr auto;overflow:hidden">
+  <h1 style="margin:0;grid-column:1 / -1;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:58px;line-height:1.15;letter-spacing:-0.01em">Regulation is closing the cloud door. Infrastructure keeps it shut.</h1><div style="display:flex;flex-direction:column;gap:22px;justify-content:center">
+    <div style="background:#EAE7DE;border-radius:10px;padding:26px 36px;display:flex;flex-direction:column;gap:8px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">LAGOS · LEGAL</span>
+      <span style="font-size:28px;color:rgba(22,24,28,.92)">Uploading confidential client files to foreign clouds creates compliance burden and professional-confidentiality risk.</span>
+    </div>
+    <div style="background:#EAE7DE;border-radius:10px;padding:26px 36px;display:flex;flex-direction:column;gap:8px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">NAIROBI · HEALTH</span>
+      <span style="font-size:28px;color:rgba(22,24,28,.92)">Patient data faces cross-border transfer restrictions.</span>
+    </div>
+    <div style="background:#EAE7DE;border-radius:10px;padding:26px 36px;display:flex;flex-direction:column;gap:8px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">PAN-AFRICAN · FINTECH</span>
+      <span style="font-size:28px;color:rgba(22,24,28,.92)">Verification data must stay within regulatory reach.</span>
+    </div>
+    <p style="margin:16px 0 0;font-family:'Poppins',sans-serif;font-size:24px;line-height:1.6;color:rgba(22,24,28,.75)">43% INTERNET PENETRATION VS 68% GLOBAL (STATISTA 2025) · MEA HOLDS 9% OF GLOBAL CLOUD VS 39% N. AMERICA (UNCTAD). EVEN WHERE CLOUD IS LEGAL, IT IS NOT DEPENDABLE.</p>
+  </div>
+  
+  <div style="position:relative;align-self:center;justify-self:center">
+    <div style="position:absolute;left:0;top:0;z-index:2;font-family:'Poppins',sans-serif;font-size:24px;font-weight:500;letter-spacing:.03em;color:rgba(22,24,28,.85);background:rgba(247,246,242,.9);border:1px solid rgba(22,24,28,.3);border-radius:6px;padding:12px 18px;max-width:270px;line-height:1.4">35+ COUNTRIES WITH DATA PROTECTION LAWS IN FORCE</div>
+    
+    <div style="position:absolute;left:0;top:24%;z-index:2;font-family:'Poppins',sans-serif;font-size:24px;font-weight:500;color:#16181C;line-height:1.35;background:rgba(247,246,242,.92);padding:8px 12px;border-radius:5px">NIGERIA<br>NDPA 2023</div>
+    <div style="position:absolute;left:80%;top:43%;z-index:2;font-family:'Poppins',sans-serif;font-size:24px;font-weight:500;color:#16181C;line-height:1.35;background:rgba(247,246,242,.92);padding:8px 12px;border-radius:5px">KENYA<br>DPA 2019</div>
+    <div style="position:absolute;left:50%;top:87%;z-index:2;font-family:'Poppins',sans-serif;font-size:24px;font-weight:500;color:#16181C;line-height:1.35;background:rgba(247,246,242,.92);padding:8px 12px;border-radius:5px">S. AFRICA<br>POPIA</div>
+    
+  <svg viewBox="0 0 1010 1060" width="540" style="display:block">
+      <path d="M177,25 L305,10 L409,10 L422,6 L413,58 L452,67 L515,94 L551,78 L609,80 L695,91 L729,90 L734,110 L769,196 L797,268 L834,319 L887,376 L1005,373 L971,442 L928,486 L918,515 L863,568 L837,602 L831,642 L848,703 L850,761 L767,831 L734,919 L710,977 L632,1037 L551,1048 L528,1035 L508,979 L478,935 L471,875 L435,793 L452,726 L452,671 L399,558 L384,486 L341,478 L310,451 L261,464 L203,468 L104,455 L70,420 L9,331 L29,281 L22,242 L73,142 L151,57 Z" fill="rgba(22,24,28,.92)" stroke="none" stroke-linejoin="round"></path>
+      <path d="M976,719 L993,771 L944,905 L897,852 L906,778 Z" fill="rgba(22,24,28,.92)" stroke="none" stroke-linejoin="round"></path>
+      <g transform="translate(360,389) scale(0.34)"><rect x="28" y="0" width="72" height="20" fill="#1E63D6"></rect><rect x="0" y="0" width="20" height="20" fill="#1E63D6"></rect><rect x="0" y="28" width="20" height="44" fill="#1E63D6"></rect><rect x="0" y="80" width="20" height="20" fill="#1E63D6"></rect><rect x="28" y="80" width="72" height="20" fill="#1E63D6"></rect></g>
+      <g transform="translate(777,545) scale(0.34)"><rect x="28" y="0" width="72" height="20" fill="#1E63D6"></rect><rect x="0" y="0" width="20" height="20" fill="#1E63D6"></rect><rect x="0" y="28" width="20" height="44" fill="#1E63D6"></rect><rect x="0" y="80" width="20" height="20" fill="#1E63D6"></rect><rect x="28" y="80" width="72" height="20" fill="#1E63D6"></rect></g>
+      <g transform="translate(653,899) scale(0.34)"><rect x="28" y="0" width="72" height="20" fill="#1E63D6"></rect><rect x="0" y="0" width="20" height="20" fill="#1E63D6"></rect><rect x="0" y="28" width="20" height="44" fill="#1E63D6"></rect><rect x="0" y="80" width="20" height="20" fill="#1E63D6"></rect><rect x="28" y="80" width="72" height="20" fill="#1E63D6"></rect></g>
+    </svg></div>
+  
+  <p style="margin:0;grid-column:1 / -1;align-self:end;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;letter-spacing:-0.01em">Every new data law and every outage makes on-premise the default.</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">03 / 16</div></section>
+
+<!-- 04 SOLUTION -->
+<section data-label="Solution" data-speaker-notes="A plug-in AI appliance. Own your intelligence: no tokens, no data leaving the building. 120B-class MoE at interactive speeds, swap-based specialist models, 65W, local API, model and agent store. Camry One $3,000 / Pro $4,800." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:70px 160px 96px;display:flex;flex-direction:column;gap:28px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:56px;line-height:1.1;letter-spacing:-0.01em;max-width:1680px">Stop renting intelligence. Own it.</h1>
+  <p style="margin:0;font-size:24px;color:rgba(22,24,28,.9);line-height:1.3;max-width:1680px">Camry is a device you buy once and plug into your office network. It gives your whole team AI as capable as the leading cloud models, running entirely on your own hardware. Unlimited use, no ongoing fees, and nothing ever leaves the building.</p>
+  <div style="display:flex;gap:56px;flex:1;align-items:center;min-height:0">
+    <div style="display:flex;flex-direction:column;gap:14px;flex-shrink:0">
+      <div style="width:520px;border-radius:20px;overflow:hidden;background:#F7F6F2">
+        <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance" style="display:block;width:100%;height:auto">
+      </div>
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">CAMRY ONE · CONCEPT RENDER, AJIAN LABS</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:10px;background:#EAE7DE;border-radius:10px;padding:22px 30px;font-family:'Poppins',sans-serif;font-size:26px;letter-spacing:.04em">
+        <span>CAMRY ONE · 256GB · $3,000</span>
+        <span>CAMRY ONE PRO · 512GB · $4,800</span>
+        <span style="font-size:24px;color:rgba(22,24,28,.68)">ENTERPRISE HARDWARE, PAID ONCE, IN NAIRA · 0 TOKEN FEES · UNLIMITED USE · DATA NEVER LEAVES</span>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:36px;letter-spacing:-0.01em">"The office generator, but for intelligence."</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">04 / 16</div>
+</section>
+
+<!-- 05 WHATS INSIDE -->
+<section data-label="What's inside" data-speaker-notes="The specs, and the money. Frontier-class open models on 65W hardware; a one-time cost that replaces years of unpredictable API spend." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:100px 160px 130px;display:flex;flex-direction:column;gap:56px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:60px;line-height:1.1;letter-spacing:-0.01em">What's inside the box</h1>
+  <div style="display:flex;gap:100px;flex:1;align-items:center">
+    <div style="flex:1.1;display:flex;flex-direction:column;gap:0">
+      <div style="display:flex;gap:22px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding:20px 0"><span style="font-size:24px;color:rgba(22,24,28,.5);width:40px;flex-shrink:0">01</span><span style="font-size:27px;line-height:1.35;color:rgba(22,24,28,.92)">Runs open-source LLMs including 120B-class MoE models at interactive speeds — 200B+ for batch.</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding:20px 0"><span style="font-size:24px;color:rgba(22,24,28,.5);width:40px;flex-shrink:0">02</span><span style="font-size:27px;line-height:1.35;color:rgba(22,24,28,.92)">256GB high-bandwidth memory — 512GB on Pro — with swap-based specialist models.</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding:20px 0"><span style="font-size:24px;color:rgba(22,24,28,.5);width:40px;flex-shrink:0">03</span><span style="font-size:27px;line-height:1.35;color:rgba(22,24,28,.92)">Serves every device over local Wi-Fi through an OpenAI-compatible API.</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding:20px 0"><span style="font-size:24px;color:rgba(22,24,28,.5);width:40px;flex-shrink:0">04</span><span style="font-size:27px;line-height:1.35;color:rgba(22,24,28,.92)">65W — runs through power cuts on a standard inverter.</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);border-bottom:1px solid rgba(22,24,28,.15);padding:20px 0"><span style="font-size:24px;color:rgba(22,24,28,.5);width:40px;flex-shrink:0">05</span><span style="font-size:27px;line-height:1.35;color:rgba(22,24,28,.92)">Camry OS — a built-in model &amp; agent store.</span></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+      <span style="font-size:24px;font-weight:500;letter-spacing:.04em;color:rgba(22,24,28,.72)">3-YEAR AI SPEND · API VS THE BOX</span>
+      <div style="display:flex;align-items:flex-end;gap:52px;height:340px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;justify-content:flex-end">
+          <span style="font-size:27px;font-weight:700">$216K</span>
+          <div style="width:120px;height:280px;background:rgba(22,24,28,.9)"></div>
+          <span style="font-size:24px;color:rgba(22,24,28,.6);text-align:center;line-height:1.35">API<br>heavy use</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;justify-content:flex-end">
+          <span style="font-size:27px;font-weight:700">$21.6K</span>
+          <div style="width:120px;height:28px;background:rgba(22,24,28,.9)"></div>
+          <span style="font-size:24px;color:rgba(22,24,28,.6);text-align:center;line-height:1.35">API<br>moderate</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;justify-content:flex-end">
+          <span style="font-size:27px;font-weight:700;color:#1E63D6">$6.6K</span>
+          <div style="width:120px;height:9px;background:#1E63D6"></div>
+          <span style="font-size:24px;color:rgba(22,24,28,.6);text-align:center;line-height:1.35">Camry One<br>$3,000 + platform</span>
+        </div>
+      </div>
+      <span style="font-size:24px;color:rgba(22,24,28,.6);line-height:1.4">Founder illustration from public API pricing. Bars to scale.</span>
+    </div>
+  </div>
+  <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.01em">Enterprise hardware, paid once, in naira — no tokens, no rate limits, no data leaving.</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">05 / 16</div>
+</section>
+
+<!-- 05 HOW IT WORKS -->
+<section data-label="How it works" data-speaker-notes="Commodity ARM + high-bandwidth memory, open-source sparse inference, Camry OS on top. Moat is the software platform and distribution — Tiiny AI demonstrated the hardware architecture; we differ on software, verticals, and market." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:115px 160px 150px;display:flex;flex-direction:column;gap:72px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:1.1;letter-spacing:-0.01em">How it works</h1>
+  <div style="position:relative;display:flex;flex-direction:column;gap:0;flex:1;justify-content:center">
+    <div style="position:relative;height:34px">
+      <div style="position:absolute;left:1%;right:1%;top:16px;height:1.5px;background:rgba(22,24,28,.2)"></div>
+      <div style="position:absolute;top:9px;width:14px;height:14px;border-radius:50%;background:#1E63D6;box-shadow:0 0 16px 4px rgba(30,99,214,.3);animation:camry-packet 5s linear infinite"></div>
+    </div>
+    <div style="display:flex;align-items:stretch;gap:22px;padding-top:26px">
+      <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:36px 32px;display:flex;flex-direction:column;gap:18px">
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">01 / HARDWARE</span>
+        <span style="font-size:28px;color:rgba(22,24,28,.92);line-height:1.4">Commodity ARM compute module + 64–80GB high-bandwidth memory.</span>
+      </div>
+      <span style="align-self:center;font-family:'Poppins',sans-serif;font-size:34px;color:rgba(22,24,28,.65)">→</span>
+      <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:36px 32px;display:flex;flex-direction:column;gap:18px">
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">02 / INFERENCE</span>
+        <span style="font-size:28px;color:rgba(22,24,28,.92);line-height:1.4">Open-source engine: PowerInfer / llama.cpp class, sparse activation.</span>
+      </div>
+      <span style="align-self:center;font-family:'Poppins',sans-serif;font-size:34px;color:rgba(22,24,28,.65)">→</span>
+      <div style="flex:1.15;background:#EAE7DE;border-radius:10px;padding:36px 32px;display:flex;flex-direction:column;gap:18px;border:1px solid rgba(22,24,28,.35)">
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:#16181C">03 / CAMRY OS</span>
+        <span style="font-size:28px;color:#16181C;line-height:1.4">One-click model swap · local API · agent &amp; model store.</span>
+      </div>
+      <span style="align-self:center;font-family:'Poppins',sans-serif;font-size:34px;color:rgba(22,24,28,.65)">→</span>
+      <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:36px 32px;display:flex;flex-direction:column;gap:18px">
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">04 / YOUR OFFICE</span>
+        <span style="font-size:28px;color:rgba(22,24,28,.92);line-height:1.4">Any device on the local network. No install required.</span>
+      </div>
+    </div>
+  </div>
+  <div style="background:#EAE7DE;border-radius:10px;padding:36px 44px;display:flex;gap:32px;align-items:flex-start">
+    <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72);white-space:nowrap;padding-top:4px">// POSITION</span>
+    <span style="font-size:28px;color:rgba(22,24,28,.92);line-height:1.5">We integrate proven components: commodity silicon, open-source inference. Our moat is the software platform and distribution, not custom chips. The same hardware architecture was demonstrated by Tiiny AI's $3M crowdfunding campaign (2026). We differ on software, verticals, and market.</span>
+  </div>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">06 / 16</div>
+</section>
+
+<!-- 06 WHY NOW -->
+<section data-label="Why now" data-speaker-notes="Four curves converge: frontier open models, sparse inference on 65W, data-law enforcement, 27.4%/yr market growth. The window is now." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:115px 160px 150px;display:flex;flex-direction:column;gap:72px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:1.1;letter-spacing:-0.01em">Why now</h1>
+  <div style="display:flex;flex:1;align-items:center;gap:0">
+    <div style="display:flex;flex-direction:column;gap:34px;flex:1">
+      <div style="display:flex;gap:30px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72);width:220px;flex-shrink:0">2024–2026</span><span style="font-size:30px;color:rgba(22,24,28,.92)">Open-source models reached frontier-class quality.</span></div>
+      <div style="display:flex;gap:30px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72);width:220px;flex-shrink:0">CES 2026</span><span style="font-size:30px;color:rgba(22,24,28,.92)">Sparse inference demonstrated 100B-class models on 65W devices.</span></div>
+      <div style="display:flex;gap:30px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72);width:220px;flex-shrink:0">2023–2026</span><span style="font-size:30px;color:rgba(22,24,28,.92)">African data protection laws entered their enforcement phase.</span></div>
+      <div style="display:flex;gap:30px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72);width:220px;flex-shrink:0">2025→2030</span><span style="font-size:30px;color:rgba(22,24,28,.92)">Africa's AI market: $4.5B → $16.5B, growing 27.4%/yr. <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)"> MASTERCARD</span></span></div>
+    </div>
+    <div style="position:relative;width:480px;height:480px;flex-shrink:0">
+      <svg viewBox="0 0 480 480" width="480" height="480" style="display:block">
+        <path d="M10,60 C180,60 270,180 350,226" fill="none" stroke="rgba(22,24,28,.65)" stroke-width="2"></path>
+        <path d="M10,180 C180,180 270,215 350,235" fill="none" stroke="rgba(22,24,28,.65)" stroke-width="2"></path>
+        <path d="M10,300 C180,300 270,265 350,245" fill="none" stroke="rgba(22,24,28,.65)" stroke-width="2"></path>
+        <path d="M10,420 C180,420 270,300 350,254" fill="none" stroke="rgba(22,24,28,.65)" stroke-width="2"></path>
+        <circle cx="10" cy="60" r="7" fill="rgba(22,24,28,.82)"></circle>
+        <circle cx="10" cy="180" r="7" fill="rgba(22,24,28,.82)"></circle>
+        <circle cx="10" cy="300" r="7" fill="rgba(22,24,28,.82)"></circle>
+        <circle cx="10" cy="420" r="7" fill="rgba(22,24,28,.82)"></circle>
+        <circle cx="380" cy="240" r="30" fill="#1E63D6"></circle>
+      </svg>
+      <div style="position:absolute;left:352px;top:288px;transform:translateX(-50%);margin-left:28px;font-family:'Poppins',sans-serif;font-size:25px;letter-spacing:.12em;color:#16181C">CAMRY</div>
+    </div>
+  </div>
+  <p style="margin:0;font-family:'Poppins',sans-serif;font-size:26px;letter-spacing:.04em;color:rgba(22,24,28,.9)">TWO YEARS AGO THIS WAS IMPOSSIBLE. TWO YEARS FROM NOW IT WILL BE CROWDED.</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">07 / 16</div>
+</section>
+
+<!-- 07 MARKET -->
+<section data-label="Market size" data-speaker-notes="Bottom-up, conservative: $40M/yr addressable cloud-AI spend across law firms, hospitals, government agencies, large enterprises — growing 27%/yr. $100M+ cumulative opportunity by 2031." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:96px 160px 122px;display:flex;flex-direction:column;gap:48px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:1.1;letter-spacing:-0.01em">Market size: bottom-up</h1>
+  <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.08em;color:rgba(22,24,28,.72)">ANNUAL ADDRESSABLE AI SPEND · FOUNDER ESTIMATE, BOTTOM-UP, PENDING DISCOVERY VALIDATION</span>
+  <div style="display:flex;flex-direction:column;gap:26px;flex:1;justify-content:center;max-width:1500px">
+    <div style="display:grid;grid-template-columns:520px 1fr 170px;align-items:center;column-gap:28px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.82);line-height:1.4">TOP 100 LAW FIRMS (NG/KE/GH/ZA) × $300K/YR</span>
+      <div style="height:34px;width:100%;background:rgba(22,24,28,.9)"></div>
+      <span style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:700">$30M</span>
+    </div>
+    <div style="display:grid;grid-template-columns:520px 1fr 170px;align-items:center;column-gap:28px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.82);line-height:1.4">50 LARGE ENTERPRISES (FINANCE, TELECOM, INDUSTRIAL) × $150K/YR</span>
+      <div style="height:34px;width:100%;display:flex"><div style="width:25%;background:rgba(22,24,28,.9)"></div></div>
+      <span style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:700">$7.5M</span>
+    </div>
+    <div style="display:grid;grid-template-columns:520px 1fr 170px;align-items:center;column-gap:28px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.82);line-height:1.4">TOP 30 HOSPITALS × $80K/YR</span>
+      <div style="height:34px;width:100%;display:flex"><div style="width:8%;background:rgba(22,24,28,.9)"></div></div>
+      <span style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:700">$2.4M</span>
+    </div>
+    <div style="display:grid;grid-template-columns:520px 1fr 170px;align-items:center;column-gap:28px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.82);line-height:1.4">20 GOVERNMENT DATA-PROCESSING AGENCIES × $100K/YR</span>
+      <div style="height:34px;width:100%;display:flex"><div style="width:6.7%;background:rgba(22,24,28,.9)"></div></div>
+      <span style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:700">$2M</span>
+    </div>
+    <div style="display:grid;grid-template-columns:520px 1fr 170px;align-items:center;column-gap:28px;border-top:1px solid rgba(22,24,28,.25);padding-top:26px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:#16181C;letter-spacing:.08em">TOTAL ADDRESSABLE ANNUAL SPEND · +27%/YR</span>
+      <div style="height:34px"></div>
+      <span style="font-family:'Poppins',sans-serif;font-size:36px;font-weight:700;color:#1E63D6">$40M</span>
+    </div>
+  </div>
+  <p style="margin:0;font-size:24px;color:rgba(22,24,28,.92);line-height:1.35;max-width:1600px">Looking at the market, Africa's AI market is projected to reach $16.5B by 2030, growing at a 27.4% CAGR, yet cloud infrastructure remains scarce and expensive across the continent, locking much of that value. We are building to capture 10% of that market, representing a $1.6 billion long-term market-capture ambition.</p>
+  <p style="margin:0;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.68);max-width:1480px">TAM $16.5B · AFRICA AI MARKET BY 2030 (MASTERCARD/STATISTA) — SAM ~$40M/YR ADDRESSABLE SPEND (NG/KE/GH/ZA), FOUNDER ESTIMATE, BOTTOM-UP — SOM 500 DEVICES IN 24 MONTHS, NEAR-TERM OBTAINABLE — $1.6B IS A LONG-TERM AMBITION, NOT THE SOM</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">08 / 16</div>
+</section>
+
+<!-- 08 BEACHHEAD -->
+<section data-label="GTM wedge" data-speaker-notes="Everyone relates — every office renting cloud AI is a future customer. We sequence: legal first (sharpest pain), then healthcare, financial services, government, every office." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:115px 160px 150px;display:flex;flex-direction:column;gap:64px;overflow:hidden">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.12em;color:rgba(22,24,28,.72)">GO-TO-MARKET WEDGE</span>
+    <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:60px;line-height:1.1;letter-spacing:-0.01em">Everyone relates. We start where the pain is sharpest.</h1>
+    <p style="margin:6px 0 0;font-size:30px;color:rgba(22,24,28,.85)">Every office renting cloud AI is a future customer. Sales discipline means sequencing them.</p>
+  </div>
+  <div style="display:flex;gap:72px;flex:1;align-items:stretch">
+    <div style="flex:1.2;background:#EAE7DE;border-radius:10px;padding:36px 40px;display:flex;flex-direction:column;gap:20px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.12em;color:#1E63D6">FIRST · LEGAL, LAGOS</span>
+      <div style="display:flex;gap:22px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">01</span><span style="font-size:26px;color:rgba(22,24,28,.92)">Confidentiality is existential: client files never leave the building.</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">02</span><span style="font-size:26px;color:rgba(22,24,28,.92)">Text documents: the ideal LLM workload, latency-tolerant: batch analysis overnight.</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">03</span><span style="font-size:26px;color:rgba(22,24,28,.92)">Real budgets: top firms spend $100–300K/yr on legal tech. <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.68)">FOUNDER ESTIMATE FROM MARKET BENCHMARKS</span></span></div>
+      <div style="display:flex;gap:22px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">04</span><span style="font-size:26px;color:rgba(22,24,28,.92)">Partners decide fast, short sales cycles.</span></div>
+      <div style="display:flex;gap:22px;align-items:baseline"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">05</span><span style="font-size:26px;color:rgba(22,24,28,.92)">NDPA enforcement pressure: on-premise is the clean answer.</span></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.12em;color:rgba(22,24,28,.72)">THEN: THE WEDGE WIDENS</span>
+      <div style="width:58%;background:#EAE7DE;border-radius:8px;padding:20px 28px;font-size:27px;color:rgba(22,24,28,.92)">Healthcare</div>
+      <div style="width:72%;background:#EAE7DE;border-radius:8px;padding:20px 28px;font-size:27px;color:rgba(22,24,28,.92)">Financial services</div>
+      <div style="width:86%;background:#EAE7DE;border-radius:8px;padding:20px 28px;font-size:27px;color:rgba(22,24,28,.92)">Government data processing</div>
+      <div style="width:100%;background:#EAE7DE;border-radius:8px;padding:20px 28px;font-size:27px;color:rgba(22,24,28,.92)">Every office renting AI</div>
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.78)">A DAY IN THE FIRM: DRAFT CONTRACTS · ANALYZE CASE FILES · SUMMARIZE DISCOVERY. ALL ON-PREMISE. ALL CONFIDENTIAL.</span>
+    </div>
+  </div>
+  <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:36px;letter-spacing:-0.01em">The product is universal. The sales motion is sequenced. Discipline is the strategy.</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">09 / 16</div>
+</section>
+
+<!-- 09 BUSINESS MODEL -->
+<section data-label="Business model" data-speaker-notes="Customer math: $5,100 over 3 years vs $300K+ cloud. Our revenue: $1,500 hardware + $100/mo blended platform. Margin scales on a known hardware curve — pilots trade margin for learning by design." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:80px 160px 100px;display:flex;flex-direction:column;gap:40px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:54px;line-height:1.1;letter-spacing:-0.01em">Business model &amp; unit economics</h1>
+  <div style="display:flex;gap:80px;flex:1;align-items:stretch">
+    <div style="width:620px;flex-shrink:0;display:flex;flex-direction:column;gap:18px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.08em;color:rgba(22,24,28,.72);line-height:1.5">THE API BILL VS THE BOX · 3 YEARS · BARS TO SCALE · CLAUDE API PUBLIC PRICING: $3/M IN · $15/M OUT</span>
+      <div style="display:flex;align-items:flex-end;gap:44px;height:260px;padding:0 10px;margin-top:8px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end">
+          <span style="font-family:'Poppins',sans-serif;font-size:26px;font-weight:700">$216,000</span>
+          <div style="width:150px;height:190px;background:rgba(22,24,28,.9)"></div>
+          <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72);text-align:center;line-height:1.35">API · HEAVY<br>1B IN + 200M OUT/MO</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end">
+          <span style="font-family:'Poppins',sans-serif;font-size:26px;font-weight:700">$21,600</span>
+          <div style="width:150px;height:19px;background:rgba(22,24,28,.9)"></div>
+          <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72);text-align:center;line-height:1.35">API · MODERATE<br>100M IN + 20M OUT/MO</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end">
+          <span style="font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:#1E63D6">$6,600</span>
+          <div style="width:150px;height:6px;background:#1E63D6"></div>
+          <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72);text-align:center;line-height:1.35">CAMRY ONE<br>$3,000 + PLATFORM</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-family:'Poppins',sans-serif;font-size:24px;color:#16181C">
+        <span style="background:#EAE7DE;border-radius:8px;padding:10px 16px">0 TOKEN FEES</span>
+        <span style="background:#EAE7DE;border-radius:8px;padding:10px 16px">NO SURPRISE BILLS, EVER</span>
+        <span style="background:#EAE7DE;border-radius:8px;padding:10px 16px">NO RATE LIMITS</span>
+        <span style="background:#EAE7DE;border-radius:8px;padding:10px 16px">PAID IN NAIRA, NOT DOLLARS</span>
+      </div>
+      <span style="font-size:24px;color:rgba(22,24,28,.82);line-height:1.45">Camry's cost is known on day one. <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.68)">FOUNDER ILLUSTRATION · PUBLIC ANTHROPIC PRICING</span></span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.08em;color:rgba(22,24,28,.72)">REVENUE STACK</span>
+        <div style="display:flex;justify-content:space-between;gap:30px;font-family:'Poppins',sans-serif;font-size:25px;border-top:1px solid rgba(22,24,28,.15);padding-top:16px"><span style="color:rgba(22,24,28,.78)">HARDWARE</span><span>$3,000 (256GB) / $4,800 (512GB)</span></div>
+        <div style="display:flex;justify-content:space-between;gap:30px;font-family:'Poppins',sans-serif;font-size:25px;border-top:1px solid rgba(22,24,28,.15);padding-top:16px;line-height:1.5"><span style="color:rgba(22,24,28,.78)">PLATFORM</span><span style="text-align:right">MODELS $20–100/MO · AGENT PACKS $50–200/MO<br>BLENDED TARGET $100/MO (FOUNDER TARGET)</span></div>
+        <div style="display:flex;justify-content:space-between;gap:30px;font-family:'Poppins',sans-serif;font-size:25px;border-top:1px solid rgba(22,24,28,.15);border-bottom:1px solid rgba(22,24,28,.15);padding:16px 0"><span style="color:rgba(22,24,28,.78)">3-YR REVENUE / DEVICE</span><span>$6,600 (ONE) / $8,400 (PRO)</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;background:#EAE7DE;border-radius:10px;padding:30px 36px">
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:500;letter-spacing:.04em;color:rgba(22,24,28,.72)">CUSTOMER MATH</span>
+        <span style="font-size:30px;line-height:1.4;color:rgba(22,24,28,.92)">A 3-year total near <b>$6,600</b> replaces <b>$200K+</b> of cloud API spend. Every renewal is recurring platform revenue.</span>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.01em">We sell the box once. The platform compounds.</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">10 / 16</div>
+</section>
+
+<!-- 10 UNIT ECONOMICS -->
+<section data-label="Unit economics" data-speaker-notes="COGS falls with volume: pilots run 8% margin (trading margin for learning), ODM 24%, negotiated volume 35%. Memory dominates cost; margin scales as DRAM normalizes." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:115px 160px 150px;display:flex;flex-direction:column;gap:60px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:1.1;letter-spacing:-0.01em">Unit economics &amp; margin</h1>
+  <div style="display:flex;gap:100px;flex:1;align-items:center">
+    <div style="flex:1.25;display:flex;flex-direction:column;gap:22px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:500;letter-spacing:.04em;color:rgba(22,24,28,.72)">COGS CURVE · FOUNDER ESTIMATES · SUPPLIER QUOTES IN PROGRESS</span>
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;font-family:'Poppins',sans-serif;font-size:28px;row-gap:0">
+        <span style="color:rgba(22,24,28,.6);font-size:24px;padding:16px 0;border-bottom:1px solid rgba(22,24,28,.2)">VOLUME</span><span style="color:rgba(22,24,28,.6);font-size:24px;padding:16px 0;border-bottom:1px solid rgba(22,24,28,.2)">COGS</span><span style="color:rgba(22,24,28,.6);font-size:24px;padding:16px 0;border-bottom:1px solid rgba(22,24,28,.2)">LANDED</span><span style="color:rgba(22,24,28,.6);font-size:24px;padding:16px 0;border-bottom:1px solid rgba(22,24,28,.2)">MARGIN</span>
+        <span style="padding:22px 0;color:rgba(22,24,28,.9)">Pilot 10–20</span><span style="padding:22px 0">$2,300</span><span style="padding:22px 0">$2,760</span><span style="padding:22px 0">8%</span>
+        <span style="padding:22px 0;color:rgba(22,24,28,.9);border-top:1px solid rgba(22,24,28,.12)">100–500 ODM</span><span style="padding:22px 0;border-top:1px solid rgba(22,24,28,.12)">$1,900</span><span style="padding:22px 0;border-top:1px solid rgba(22,24,28,.12)">$2,280</span><span style="padding:22px 0;border-top:1px solid rgba(22,24,28,.12)">24%</span>
+        <span style="padding:22px 0;color:rgba(22,24,28,.9);border-top:1px solid rgba(22,24,28,.12)">1,000+ negotiated</span><span style="padding:22px 0;border-top:1px solid rgba(22,24,28,.12);color:#1E63D6;font-weight:600">$1,600</span><span style="padding:22px 0;border-top:1px solid rgba(22,24,28,.12)">$1,950</span><span style="padding:22px 0;border-top:1px solid rgba(22,24,28,.12);color:#1E63D6;font-weight:600">35%</span>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:500;letter-spacing:.04em;color:rgba(22,24,28,.72)">WHY MARGIN SCALES</span>
+      <div style="display:flex;gap:20px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding-top:22px"><span style="font-size:24px;color:rgba(22,24,28,.55)">01</span><span style="font-size:28px;line-height:1.4;color:rgba(22,24,28,.92)">Memory is the dominant cost. As the DRAM market normalizes, every unit gets cheaper.</span></div>
+      <div style="display:flex;gap:20px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding-top:22px"><span style="font-size:24px;color:rgba(22,24,28,.55)">02</span><span style="font-size:28px;line-height:1.4;color:rgba(22,24,28,.92)">Volume pricing moves COGS from $2,300 to $1,600 — pilot to negotiated ODM.</span></div>
+      <div style="display:flex;gap:20px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding-top:22px"><span style="font-size:24px;color:rgba(22,24,28,.55)">03</span><span style="font-size:28px;line-height:1.4;color:rgba(22,24,28,.92)">Pilots trade margin for learning, by design. Landed figures include 20% import duty.</span></div>
+    </div>
+  </div>
+  <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:34px;letter-spacing:-0.01em">Margin compounds with volume. Platform revenue rides on top.</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">11 / 16</div>
+</section>
+
+<!-- 10 GTM -->
+<section data-label="Go-to-market" data-speaker-notes="Prove with 10 paid pilots at transparent pilot pricing, sell full-price in legal + start healthcare, then scale to financial services and government via distributors." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:115px 160px 150px;display:flex;flex-direction:column;gap:72px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:1.1;letter-spacing:-0.01em">Go-to-market</h1>
+  <div style="display:flex;gap:40px;flex:1">
+    <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:44px;display:flex;flex-direction:column;gap:22px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:#1E63D6">PHASE 1 · MONTHS 0–9</span>
+      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:38px;line-height:1.2">Prove</span>
+      <span style="font-size:27px;color:rgba(22,24,28,.9);line-height:1.45">10 paid pilots with Lagos law firms at $3,000 full price on pre-production hardware, pilot terms stated plainly. Convert waitlist LOIs.</span>
+    </div>
+    <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:44px;display:flex;flex-direction:column;gap:22px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">PHASE 2 · MONTHS 9–18</span>
+      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:38px;line-height:1.2">Sell</span>
+      <span style="font-size:27px;color:rgba(22,24,28,.9);line-height:1.45">Full-price enterprise sales in legal + begin healthcare pilots. Telco and device-retailer partnerships for distribution and financing.</span>
+    </div>
+    <div style="flex:1;background:#EAE7DE;border-radius:10px;padding:44px;display:flex;flex-direction:column;gap:22px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">PHASE 3 · MONTH 18+</span>
+      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:38px;line-height:1.2">Scale</span>
+      <span style="font-size:27px;color:rgba(22,24,28,.9);line-height:1.45">Financial services and government data processing. Pan-African distributor network.</span>
+    </div>
+  </div>
+  <div style="background:#EAE7DE;border-radius:10px;padding:36px 44px;display:flex;gap:32px;align-items:flex-start">
+    <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72);white-space:nowrap;padding-top:4px">// EDGE</span>
+    <span style="font-size:29px;color:rgba(22,24,28,.92);line-height:1.5">We are from this market. Silicon Valley ships FOB; we handle duties, certification, naira pricing, and local support.</span>
+  </div>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">12 / 16</div>
+</section>
+
+<!-- 11 COMPETITION -->
+<section data-label="Competition" data-speaker-notes="Every real threat named: hyperscaler local regions, Tiiny, DIY, NVIDIA desktop class. Camry is alone in on-premise + built-for-Africa." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:108px 160px 140px;display:flex;flex-direction:column;gap:60px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:60px;line-height:1.1;letter-spacing:-0.01em">Competition</h1>
+  <div style="display:flex;gap:96px;flex:1;align-items:center">
+    <div style="flex:1.5;display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr 1fr;column-gap:8px">
+      <div style="border-bottom:1px solid rgba(22,24,28,.25)"></div>
+      <div style="padding:0 0 16px;text-align:center;font-size:24px;letter-spacing:.03em;color:rgba(22,24,28,.6);border-bottom:1px solid rgba(22,24,28,.25)">ON-PREM</div>
+      <div style="padding:0 0 16px;text-align:center;font-size:24px;letter-spacing:.03em;color:rgba(22,24,28,.6);border-bottom:1px solid rgba(22,24,28,.25)">DATA STAYS IN</div>
+      <div style="padding:0 0 16px;text-align:center;font-size:24px;letter-spacing:.03em;color:rgba(22,24,28,.6);border-bottom:1px solid rgba(22,24,28,.25)">NO TOKEN FEES</div>
+      <div style="padding:0 0 16px;text-align:center;font-size:24px;letter-spacing:.03em;color:rgba(22,24,28,.6);border-bottom:1px solid rgba(22,24,28,.25)">FOR AFRICA</div>
+
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);display:flex;flex-direction:column;gap:2px"><span style="font-size:24px;color:rgba(22,24,28,.92)">ChatGPT / Claude / Gemini</span><span style="font-size:24px;color:rgba(22,24,28,.55)">cloud · per-token</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);display:flex;flex-direction:column;gap:2px"><span style="font-size:24px;color:rgba(22,24,28,.92)">Azure / AWS local regions</span><span style="font-size:24px;color:rgba(22,24,28,.55)">ZA residency only</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.5);font-size:24px">partial</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.5);font-size:24px">partial</span></div>
+
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);display:flex;flex-direction:column;gap:2px"><span style="font-size:24px;color:rgba(22,24,28,.92)">Tiiny AI</span><span style="font-size:24px;color:rgba(22,24,28,.55)">$1,399 · individuals, not offices</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);display:flex;flex-direction:column;gap:2px"><span style="font-size:24px;color:rgba(22,24,28,.92)">NVIDIA desktop AI</span><span style="font-size:24px;color:rgba(22,24,28,.55)">priced for Western devs</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);display:flex;flex-direction:column;gap:2px"><span style="font-size:24px;color:rgba(22,24,28,.92)">DIY Mac Mini / PC builds</span><span style="font-size:24px;color:rgba(22,24,28,.55)">needs scarce talent</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:30px">✓</span></div>
+      <div style="padding:11px 0;border-bottom:1px solid rgba(22,24,28,.12);text-align:center"><span style="color:rgba(22,24,28,.28);font-size:26px">✗</span></div>
+
+      <div style="padding:18px 14px 18px 16px;background:rgba(30,99,214,.1);border-radius:8px 0 0 8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:25px;font-weight:600;color:#16181C">Camry</span><span style="font-size:24px;color:rgba(22,24,28,.6)">buy once · unlimited · in naira</span></div>
+      <div style="padding:18px 0;background:rgba(30,99,214,.1);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:32px">✓</span></div>
+      <div style="padding:18px 0;background:rgba(30,99,214,.1);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:32px">✓</span></div>
+      <div style="padding:18px 0;background:rgba(30,99,214,.1);text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:32px">✓</span></div>
+      <div style="padding:18px 0;background:rgba(30,99,214,.1);border-radius:0 8px 8px 0;text-align:center"><span style="color:#1E63D6;font-weight:700;font-size:32px">✓</span></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.12em;color:rgba(22,24,28,.72)">MOAT</span>
+      <div style="display:flex;gap:20px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding-top:20px"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">01</span><span style="font-size:27px;color:rgba(22,24,28,.92)">Vertical agent &amp; model store. Customers build on our platform</span></div>
+      <div style="display:flex;gap:20px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding-top:20px"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">02</span><span style="font-size:27px;color:rgba(22,24,28,.92)">Local distribution, regulatory navigation, naira pricing, on-ground support</span></div>
+      <div style="display:flex;gap:20px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding-top:20px"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">03</span><span style="font-size:27px;color:rgba(22,24,28,.92)">First-mover brand in African enterprise AI</span></div>
+      <div style="display:flex;gap:20px;align-items:baseline;border-top:1px solid rgba(22,24,28,.15);padding-top:20px"><span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.65)">04</span><span style="font-size:27px;color:rgba(22,24,28,.92)">Recurring platform relationship with every box</span></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">13 / 16</div>
+</section>
+
+<!-- 12 ROADMAP -->
+<section data-label="Roadmap" data-speaker-notes="Timeline spacing proportional to duration. Prototype clock starts at the engineer hire. 500 units and platform revenue by month 18 — seed-ready." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:115px 160px 150px;display:flex;flex-direction:column;gap:68px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:1.1;letter-spacing:-0.01em">Roadmap &amp; milestones</h1>
+  <div style="position:relative;flex:1;min-height:480px">
+    <div style="position:absolute;left:0;right:0;top:50%;height:1.5px;background:rgba(22,24,28,.25)"></div>
+    <div style="position:absolute;left:0%;top:50%;width:24px;height:24px;border-radius:50%;background:#1E63D6;box-shadow:0 0 20px 4px rgba(30,99,214,.25);transform:translate(-2px,-50%)"></div>
+    <div style="position:absolute;left:0%;bottom:56%;width:280px;display:flex;flex-direction:column;gap:10px;padding-bottom:14px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:#1E63D6">WE ARE HERE</span>
+      <span style="font-size:25px;color:rgba(22,24,28,.92);line-height:1.35">Validated thesis. Brand + waitlist live. Discovery interviews and LOI collection underway.</span>
+    </div>
+    <div style="position:absolute;left:5.6%;top:50%;width:16px;height:16px;border-radius:50%;background:rgba(22,24,28,.9);transform:translate(-2px,-50%)"></div>
+    <div style="position:absolute;left:5.6%;top:56%;width:280px;display:flex;flex-direction:column;gap:10px;padding-top:14px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">MONTH 1</span>
+      <span style="font-size:25px;color:rgba(22,24,28,.92);line-height:1.35">Founding embedded-AI engineer hired. Prototype clock starts here.</span>
+    </div>
+    <div style="position:absolute;left:22.2%;top:50%;width:16px;height:16px;border-radius:50%;background:rgba(22,24,28,.9);transform:translate(-2px,-50%)"></div>
+    <div style="position:absolute;left:22.2%;bottom:56%;width:280px;display:flex;flex-direction:column;gap:10px;padding-bottom:14px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">MONTH 4</span>
+      <span style="font-size:25px;color:rgba(22,24,28,.92);line-height:1.35">Working prototype on 256GB-class compute platform running 120B-class MoE models.</span>
+    </div>
+    <div style="position:absolute;left:38.9%;top:50%;width:16px;height:16px;border-radius:50%;background:rgba(22,24,28,.9);transform:translate(-2px,-50%)"></div>
+    <div style="position:absolute;left:38.9%;top:56%;width:280px;display:flex;flex-direction:column;gap:10px;padding-top:14px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">MONTH 7</span>
+      <span style="font-size:25px;color:rgba(22,24,28,.92);line-height:1.35">10 paid pilots live in the Lagos legal sector at $3,000.</span>
+    </div>
+    <div style="position:absolute;left:66.7%;top:50%;width:16px;height:16px;border-radius:50%;background:rgba(22,24,28,.9);transform:translate(-2px,-50%)"></div>
+    <div style="position:absolute;left:66.7%;bottom:56%;width:280px;display:flex;flex-direction:column;gap:10px;padding-bottom:14px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72)">MONTH 12</span>
+      <span style="font-size:25px;color:rgba(22,24,28,.92);line-height:1.35">Production-ready v1 with ODM partner. Certifications underway.</span>
+    </div>
+    <div style="position:absolute;left:100%;top:50%;width:16px;height:16px;border-radius:50%;background:rgba(22,24,28,.9);transform:translate(-14px,-50%)"></div>
+    <div style="position:absolute;right:0;top:56%;width:280px;display:flex;flex-direction:column;gap:10px;padding-top:14px">
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.1em;color:rgba(22,24,28,.72);text-align:right">MONTH 18</span>
+      <span style="font-size:25px;color:rgba(22,24,28,.92);line-height:1.35;text-align:right">500 units shipped. Platform revenue live. Seed-ready.</span>
+    </div>
+  </div>
+  <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:38px;line-height:1.3;letter-spacing:-0.01em">Pre-prototype by design. Every dollar buys a de-risked milestone.</p>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">14 / 16</div>
+</section>
+
+<!-- 13 TEAM & ASK -->
+<section data-label="Team &amp; ask" data-speaker-notes="Francis: decade across mechanical, software, AI — owns the machine. Amford: repeat founder (Sendrail, Rivabit, Ajian Labs) — owns product, ops, GTM. Raising $500K pre-seed." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;padding:66px 160px 92px;display:flex;flex-direction:column;gap:26px;overflow:hidden">
+  <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:54px;line-height:1.1;letter-spacing:-0.01em">Team &amp; the ask</h1>
+  <div style="display:flex;gap:48px;flex:1">
+    <div style="flex:1.25;display:flex;flex-direction:column;gap:16px">
+      <div style="background:#EAE7DE;border-radius:10px;padding:18px 32px;display:flex;gap:30px">
+        <img src="uploads/pasted-1783961724444-0.png" alt="Francis Igbriki" style="width:140px;height:140px;flex-shrink:0;border-radius:8px;object-fit:cover;display:block">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:34px">Francis Igbriki</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.08em;color:rgba(22,24,28,.72)">CO-FOUNDER &amp; CEO</span>
+          <span style="font-size:24px;color:rgba(22,24,28,.85);line-height:1.32">An engineer's engineer: a decade spanning mechanical, software, and AI engineering, the exact convergence Camry is built on. Co-founder &amp; CTO of NFT Pro and Smart X, where he led architecture and shipped products end-to-end; founder of Ajian Labs (Camry's parent studio), built with Amford. At Camry he owns the machine: silicon selection, inference optimization, thermal and mechanical design, and the path from dev board to production device. Camry is the first product where all three disciplines converge in one box.</span>
+        </div>
+      </div>
+      <div style="background:#EAE7DE;border-radius:10px;padding:18px 32px;display:flex;gap:30px">
+        <img src="uploads/pasted-1783961214766-0.png" alt="Amford Damilola" style="width:140px;height:140px;flex-shrink:0;border-radius:8px;object-fit:cover;display:block">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:34px">Amford Damilola</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.08em;color:rgba(22,24,28,.72)">CO-FOUNDER &amp; CHIEF PRODUCT OFFICER</span>
+          <span style="font-size:24px;color:rgba(22,24,28,.85);line-height:1.32">A repeat founder building AI products for African market realities: founder of Sendrail (logistics), co-founder of Rivabit (AI-powered product authentication) and Ajian Labs alongside Francis. AI product and design consultant for Afren AI and Browser GPT. At Camry he owns product, design, operations, and go-to-market. Camry is the one his last three prepared him for.</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:26px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.12em;color:rgba(22,24,28,.72)">THE ASK</span>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:88px;letter-spacing:-0.02em;line-height:1">$500K</span>
+        <span style="font-family:'Poppins',sans-serif;font-size:24px;letter-spacing:.12em;color:rgba(22,24,28,.78)">PRE-SEED</span>
+      </div>
+      <div style="display:flex;gap:44px;align-items:center">
+        <div style="width:230px;height:230px;border-radius:50%;flex-shrink:0;background:conic-gradient(#1E63D6 0 40%,rgba(22,24,28,.92) 40% 65%,rgba(22,24,28,.72) 65% 85%,rgba(22,24,28,.25) 85% 100%);display:flex;align-items:center;justify-content:center">
+          <div style="width:130px;height:130px;border-radius:50%;background:#F7F6F2"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;font-family:'Poppins',sans-serif;font-size:24px">
+          <span style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;background:#1E63D6;display:inline-block"></span><span style="color:rgba(22,24,28,.9)">40% PROTOTYPE &amp; ENG HIRES</span></span>
+          <span style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;background:rgba(22,24,28,.92);display:inline-block"></span><span style="color:rgba(22,24,28,.9)">25% PILOTS &amp; CERTIFICATIONS</span></span>
+          <span style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;background:rgba(22,24,28,.72);display:inline-block"></span><span style="color:rgba(22,24,28,.9)">20% SOFTWARE PLATFORM</span></span>
+          <span style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;background:rgba(22,24,28,.25);display:inline-block"></span><span style="color:rgba(22,24,28,.9)">15% OPERATIONS &amp; GTM</span></span>
+        </div>
+      </div>
+      <span style="font-size:27px;color:rgba(22,24,28,.92);line-height:1.5">This round buys: working prototype, 10 paying pilots, production-ready v1. Seed-ready in 18 months.</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.72)">FIRST HIRE: FOUNDING EMBEDDED-AI ENGINEER (SEARCH UNDERWAY)</span>
+    </div>
+  </div>
+  <div style="position:absolute;right:160px;bottom:56px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.35)">15 / 16</div>
+</section>
+
+<!-- 14 VISION -->
+<section data-label="Vision" data-speaker-notes="Africa's businesses run on AI they don't own. Camry is building the on-premise intelligence layer for African enterprises — controlled, on-network, paid once." style="box-sizing:border-box;background:#F7F6F2;color:#16181C;font-family:'Poppins',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden">
+  <svg viewBox="0 0 100 100" width="900" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">
+    <rect x="28" y="0" width="72" height="20" fill="rgba(22,24,28,.05)"></rect>
+    <rect x="0" y="0" width="20" height="20" fill="rgba(22,24,28,.05)"></rect>
+    <rect x="0" y="28" width="20" height="44" fill="rgba(22,24,28,.05)"></rect>
+    <rect x="0" y="80" width="20" height="20" fill="rgba(22,24,28,.05)"></rect>
+    <rect x="28" y="80" width="72" height="20" fill="rgba(22,24,28,.05)"></rect>
+  </svg>
+  <div style="position:relative;max-width:1420px;padding:0 160px;display:flex;flex-direction:column;gap:44px;text-align:center;align-items:center">
+    <p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:50px;line-height:1.4;letter-spacing:-0.01em">Across Africa, businesses run on intelligence they don't own. Camry gives every enterprise on the continent AI it controls, runs on its own network, and pays for once. We are building the on-premise intelligence layer for African business.</p>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:44px;font-family:'Poppins',sans-serif;font-size:24px;color:rgba(22,24,28,.78)">
+    <svg viewBox="0 0 100 100" width="30" height="30"><rect x="28" y="0" width="72" height="20" fill="#16181C"></rect><rect x="0" y="0" width="20" height="20" fill="#16181C"></rect><rect x="0" y="28" width="20" height="44" fill="#16181C"></rect><rect x="0" y="80" width="20" height="20" fill="#16181C"></rect><rect x="28" y="80" width="72" height="20" fill="#16181C"></rect></svg>
+    <span style="color:#3A5892;font-size:32px;font-weight:600">INTELLIGENCE, ON-PREMISE.</span>
+    <span style="font-size:32px;font-weight:600;color:#3A5892">{{ contactEmail }}</span>
+  </div>
+</section>
+
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;business@ajianlabs.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      contactEmail: this.props.contactEmail ?? "founders@ajianlabs.com"
+    };
+  }
+}
+</script>
+</body>
+</html>
