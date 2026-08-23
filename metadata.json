@@ -1,0 +1,8 @@
+{
+  "name": "Camry Website",
+  "description": "Camry AI appliance waitlist website and interactive pitch deck.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

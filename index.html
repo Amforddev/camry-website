@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Familjen+Grotesk:wght@400;500;600&amp;family=Martian+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;background:#D8D7D2}a{color:#0B0C0C}a:hover{color:#5A6570}input::placeholder{color:rgba(11,12,12,.4)}</style>
+</helmet>
+<div style="box-sizing:border-box;min-height:100vh;background:#D8D7D2;padding:clamp(12px,3vw,40px);font-family:'Familjen Grotesk',sans-serif;color:#0B0C0C;display:flex;flex-direction:column;gap:clamp(14px,2vw,28px)">
+
+  <div data-screen-label="Home" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(20px,3vw,36px) clamp(18px,3vw,44px) clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:24px;min-height:calc(100dvh - 80px)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;min-width:0">
+      <div style="display:flex;align-items:center;gap:12px;margin-right:12px">
+        <svg viewBox="0 0 104 104" width="30" height="30"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">camry</span>
+      </div>
+      <nav style="display:flex;flex-wrap:wrap;gap:8px;font-size:clamp(13px,1.6vw,15px);min-width:0">
+        <span onClick="{{ navHome }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid #0B0C0C;border-radius:999px;cursor:pointer;background:#0B0C0C;color:#F1F0EB">Home</span>
+        <span onClick="{{ navProduct }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Product</span>
+        <span onClick="{{ navSectors }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Sectors</span>
+        <span onClick="{{ navFaq }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">FAQ</span>
+      </nav>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+      <span style="padding:10px 16px;border:1px solid rgba(11,12,12,.35);border-radius:999px;font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.06em">EN</span>
+      <span onClick="{{ navContact }}" style="cursor:pointer;white-space:nowrap;padding:11px clamp(16px,2vw,24px);border:1px solid #0B0C0C;border-radius:999px;font-size:15px;background:transparent" style-hover="background:#0B0C0C;color:#F1F0EB">Contact Us</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:40px clamp(24px,3.5vw,56px);flex:1"><div style="flex:1.15 1 440px;display:flex;flex-direction:column;gap:clamp(24px,3vw,34px);min-width:0;padding-top:12px">
+      <div style="display:flex;flex-direction:column;gap:26px">
+        <div data-reveal="0" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
+          <span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">01</span>
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Sovereign&nbsp;</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:170px;line-height:1.5">CUT AI SPEND TO A ONE-TIME PURCHASE</span>
+        </div>
+        <div data-reveal="90" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
+          <span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">02</span>
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">AI</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">RUN 120B-CLASS MODELS ON YOUR OWN HARDWARE</span>
+        </div>
+        <div data-reveal="180" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,54px);color:#8A8880;line-height:1">✳</span>
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.8vw,78px);line-height:.95;letter-spacing:-0.02em;white-space:nowrap">Camry One</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:150px;line-height:1.5">BATCH 01 · <i>SHIPS</i> 2027</span>
+        </div>
+        <div data-reveal="270" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
+          <span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">03</span>
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Appliance</span>
+        </div>
+      </div>
+      <div style="height:1px;background:linear-gradient(90deg,#0B0C0C,rgba(11,12,12,0));max-width:440px"></div>
+      <div data-reveal="120" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+        <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One dark render" style="width:150px;height:66px;object-fit:cover;border-radius:999px">
+        <p style="margin:0;max-width:340px;font-size:14.5px;line-height:1.5;color:rgba(11,12,12,.85);text-align:justify">Enterprise AI today means paying per seat, per month, in dollars, forever. Camry One is a plug-in appliance that runs large AI models on your own hardware: buy it once, your whole team uses it, and you install ready-made agents for your sector, legal, medical, government and more, from the Camry marketplace.</p>
+      </div>
+      <div data-reveal="200" style="display:flex;flex-direction:column;gap:12px">
+        <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <div style="display:flex;align-items:center;border:1.5px solid #0B0C0C;border-radius:999px;padding:6px 6px 6px 26px;gap:8px;flex:1;min-width:260px;max-width:420px;background:#F1F0EB">
+              <input value="{{ email }}" onChange="{{ onEmail }}" onKeyDown="{{ onKey }}" ref="{{ inputRef }}" type="email" placeholder="WORK EMAIL" style="flex:1;border:none;outline:none;background:transparent;font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.05em;color:#0B0C0C;min-width:0">
+              <span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(11,12,12,.4)">/ / / ↗</span>
+            </div>
+            <button onClick="{{ join }}" style="background:#0B0C0C;color:#F1F0EB;border:none;border-radius:999px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:16px;padding:16px 34px;cursor:pointer;white-space:nowrap" style-hover="background:#5FA8E0;color:#0B0C0C">Join Waitlist</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #0B0C0C;border-radius:999px;padding:16px 28px;max-width:480px;background:#0B0C0C;color:#F1F0EB;font-size:16px;font-weight:600">✳ You're on the list. We'll write when Camry One ships.</div>
+        </sc-if>
+        <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em;color:{{ errColor }}">{{ formNote }}</span>
+      </div>
+      <div data-reveal="260" style="margin-top:auto;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:17px">Reserve pricing today is</span>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:32px">$3,000 <span style="font-size:17px;font-weight:400;color:rgba(11,12,12,.6)">/ per unit</span></span>
+      </div>
+    </div>
+
+    <div style="flex:0.85 1 min(100%,340px);display:flex;flex-direction:column;gap:18px;min-width:0">
+      <div data-reveal="100" style="position:relative;flex:1;min-height:clamp(300px,60vw,420px);display:flex">
+        <div style="position:relative;flex:1;border-radius:24px;overflow:hidden;background:#101214">
+          <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%">
+        </div>
+        <svg viewBox="0 0 160 160" width="130" height="130" style="width:clamp(92px,12vw,130px);height:auto;position:absolute;left:clamp(-58px,-5vw,-26px);top:38%;filter:drop-shadow(0 2px 8px rgba(11,12,12,.12))">
+          <circle cx="80" cy="80" r="78" fill="#F1F0EB"></circle>
+          <circle cx="80" cy="80" r="9" fill="#0B0C0C"></circle>
+          <path id="camry-circ" d="M80,22 a58,58 0 1,1 -0.01,0" fill="none"></path>
+          <text style="font-family:'Martian Mono',monospace;font-size:12.5px;letter-spacing:.18em;fill:#0B0C0C"><textPath href="#camry-circ">intelligence ✳ on-premise ✳ </textPath></text>
+        </svg>
+      </div>
+      <div data-reveal="200" style="display:flex;flex-direction:column;gap:14px">
+        <span style="align-self:flex-end;font-size:13.5px;color:rgba(11,12,12,.6)">ajian labs / hardware / camry-one</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px">Camry One</span>
+          <span style="width:36px;height:36px;border:1px solid rgba(11,12,12,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px">⌝</span>
+        </div>
+        <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.08em;color:rgba(11,12,12,.65)">PRE-ORDER · FIRST 100 UNITS · LAGOS FIRST</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ 120B MoE, local</span>
+          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Agent marketplace</span>
+          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ One-time cost</span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div ref="{{ productRef }}" data-screen-label="Product" style="box-sizing:border-box;background:#0B0C0C;color:#EDEBE4;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:56px">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">The appliance.</h2>
+      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">01 / PRODUCT</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,56px);align-items:center">
+      <img data-reveal="80" src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance, port side" style="width:100%;border-radius:24px;display:block">
+      <div style="display:flex;flex-direction:column">
+        <div data-reveal="0" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Model</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">120B MoE + TASK MODELS</span></div>
+        <div data-reveal="60" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Connectivity</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">LAN · FULLY OFFLINE</span></div>
+        <div data-reveal="120" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Concurrency</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">8 SEATS PER UNIT</span></div>
+        <div data-reveal="180" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Agents</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">SECTOR MARKETPLACE · LEGAL FIRST</span></div>
+        <div data-reveal="240" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px"><span style="font-size:18px">Power</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">RUNS ON A DESK, NOT A DATACENTER</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px">
+      <div data-reveal="0" style="border:1px solid rgba(237,235,228,.25);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.12em;color:rgba(237,235,228,.6)">CAMRY ONE</span>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px">$3,000</span>
+        <span style="font-size:16px;color:rgba(237,235,228,.75);line-height:1.5">One-time hardware purchase for a whole team. Replaces per-seat AI subscriptions.</span>
+      </div>
+      <div data-reveal="90" style="border:1px solid rgba(237,235,228,.25);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;background:#171A1F">
+        <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.12em;color:#9BD1FF">CAMRY ONE PRO</span>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px">$4,800</span>
+        <span style="font-size:16px;color:rgba(237,235,228,.75);line-height:1.5">Higher throughput, larger context, priority support. For firms that run on documents.</span>
+      </div>
+    </div>
+  </div>
+
+  <div ref="{{ sectorsRef }}" data-screen-label="Sectors" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:48px">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1.05;max-width:900px">Agents for your sector, from our marketplace.</h2>
+      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">02 / SECTORS</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+      <sc-for list="{{ sectorCards }}" as="s" hint-placeholder-count="6">
+        <div data-reveal="{{ s.delay }}" style="border:1px solid rgba(11,12,12,.3);border-radius:24px;padding:clamp(22px,2.5vw,30px);display:flex;flex-direction:column;gap:44px" style-hover="background:#0B0C0C;color:#F1F0EB">
+          <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.1em;opacity:.6">{{ s.num }}</span>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px">{{ s.name }}</span>
+            <span style="font-size:15px;opacity:.75;line-height:1.5">{{ s.blurb }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div ref="{{ faqRef }}" data-screen-label="FAQ" style="box-sizing:border-box;background:#0B0C0C;color:#EDEBE4;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:48px">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Questions.</h2>
+      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">03 / FAQ</span>
+    </div>
+    <div style="display:flex;flex-direction:column;max-width:960px">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <div data-reveal="{{ f.delay }}" style="border-bottom:1px solid rgba(237,235,228,.2)">
+          <div onClick="{{ f.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 4px;cursor:pointer">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(18px,2.2vw,22px)">{{ f.q }}</span>
+            <span style="font-family:'Martian Mono',monospace;font-size:18px;color:#9BD1FF">{{ f.icon }}</span>
+          </div>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:0 4px 26px;font-size:17px;line-height:1.6;color:rgba(237,235,228,.8);max-width:760px">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div ref="{{ contactRef }}" data-screen-label="Contact" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:56px">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Talk to the founders.</h2>
+      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">04 / CONTACT</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
+      <div data-reveal="60" style="display:flex;flex-direction:column;gap:clamp(14px,2vw,28px)">
+        <p style="margin:0;font-size:19px;line-height:1.6;color:rgba(11,12,12,.85);max-width:520px">Piloting Camry in your firm, clinic, or agency? Write to us directly. We answer every email ourselves.</p>
+        <a href="mailto:founders@ajianlabs.com" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,2.8vw,42px);letter-spacing:-0.01em;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;overflow-wrap:anywhere">founders@ajianlabs.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Pilot programs</span>
+          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Investors</span>
+          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Marketplace partners</span>
+        </div>
+      </div>
+      <div data-reveal="140" style="display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Founders</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7);text-align:right">FRANCIS IGBRIKI · AMFORD DAMILOLA</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Company</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7)">AJIAN LABS</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Base</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7)">LAGOS, NIGERIA</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px"><span style="font-size:17px">Response</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7)">WITHIN 48 HOURS</span></div>
+      </div>
+    </div>
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(11,12,12,.2);padding-top:32px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <svg viewBox="0 0 104 104" width="26" height="26"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px">camry</span>
+      </div>
+      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.1em;color:rgba(11,12,12,.7)">INTELLIGENCE, ON-PREMISE.</span>
+      <span style="font-family:'Martian Mono',monospace;font-size:12px;color:rgba(11,12,12,.5)">AJIAN LABS © 2026</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:1000},&quot;smoothScroll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;reveals&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { email: "", done: false, err: "", openFaq: 0 };
+  inputRef = React.createRef();
+  productRef = React.createRef();
+  sectorsRef = React.createRef();
+  faqRef = React.createRef();
+  contactRef = React.createRef();
+  renderVals() {
+    const sectorData = [
+      ["Legal", "Contract review, drafting, and research agents tuned for law firms. Lagos beachhead."],
+      ["Medical", "Clinical summarization and records agents, run at clinic cost instead of cloud cost."],
+      ["Government", "Large-model capability for agencies, without recurring foreign-currency spend."],
+      ["Tech", "Local inference for teams tired of USD-denominated, usage-billed APIs."],
+      ["Utilities", "Operations copilots that keep working through outages and dead zones."],
+      ["Oil & Gas", "Field-ops agents for sites where the network ends but the work doesn't."],
+    ];
+    const faqData = [
+      ["When does Camry One ship?", "Batch 01 ships in 2027. Waitlist members get first allocation, Lagos first, then wider Nigeria and Kenya."],
+      ["What models does it run?", "A 120B-parameter mixture-of-experts model plus smaller task models, all running locally on the appliance. Updates arrive by secure media, not the internet."],
+      ["What agents are available?", "The Camry marketplace ships agents per sector: legal drafting and review first, then medical records, government workflows, and operations copilots. Install the ones that fit your team."],
+      ["What does it cost?", "Camry One is $3,000 and Camry One Pro is $4,800, one-time. Compare that to $21K–216K in API spend over three years. An optional platform subscription adds managed updates and support."],
+      ["Who is behind Camry?", "Ajian Labs, founded by Francis Igbriki and Amford Damilola. Write to founders@ajianlabs.com."],
+    ];
+    return {
+      sectorCards: sectorData.map(([name, blurb], i) => ({ num: "0" + (i + 1), name, blurb, delay: (i % 3) * 90 })),
+      faqs: faqData.map(([q, a], i) => ({
+        q, a, delay: i * 60,
+        open: this.state.openFaq === i,
+        icon: this.state.openFaq === i ? "−" : "+",
+        toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i })),
+      })),
+      email: this.state.email,
+      done: this.state.done,
+      notDone: !this.state.done,
+      formNote: this.state.err || (this.state.done ? "CONFIRMED · BATCH 01 · 2027" : "NO SPAM. ONE EMAIL WHEN YOUR BATCH OPENS."),
+      errColor: this.state.err ? "#B33A3A" : "rgba(11,12,12,.5)",
+      inputRef: this.inputRef,
+      productRef: this.productRef,
+      sectorsRef: this.sectorsRef,
+      faqRef: this.faqRef,
+      onEmail: (e) => this.setState({ email: e.target.value, err: "" }),
+      onKey: (e) => { if (e.key === "Enter") this.join(); },
+      join: () => this.join(),
+      navHome: () => this.scrollToY(0),
+      navProduct: () => this.scrollToRef(this.productRef),
+      navSectors: () => this.scrollToRef(this.sectorsRef),
+      navFaq: () => this.scrollToRef(this.faqRef),
+      navContact: () => this.scrollToRef(this.contactRef),
+      contactRef: this.contactRef,
+    };
+  }
+  scrollToRef(ref) {
+    const el = ref.current;
+    if (el) this.scrollToY(el.getBoundingClientRect().top + window.scrollY - 28);
+  }
+  scrollToY(y) {
+    if (this.lerp) { this.lerp.target = Math.max(0, Math.min(y, this.lerp.max())); this.lerp.start(); }
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  }
+  join() {
+    const email = this.state.email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ err: "ENTER A VALID EMAIL" }); return; }
+    try {
+      const list = JSON.parse(localStorage.getItem("camry-waitlist") || "[]");
+      list.push({ email, ts: Date.now() });
+      localStorage.setItem("camry-waitlist", JSON.stringify(list));
+    } catch (e) {}
+    this.setState({ done: true, err: "" });
+  }
+  componentDidMount() {
+    if (this.props.reveals ?? true) {
+      const ease = "cubic-bezier(.22,1,.36,1)";
+      const els = Array.from(document.querySelectorAll("[data-reveal]"));
+      els.forEach((el) => {
+        el.style.transition = `opacity 1s ${ease}, transform 1s ${ease}`;
+        el.style.transitionDelay = (parseInt(el.dataset.reveal, 10) || 0) + "ms";
+        el.style.opacity = "0";
+        el.style.transform = "translateY(44px)";
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.style.opacity = "1";
+            en.target.style.transform = "translateY(0)";
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
+      this.io = io;
+    }
+    if (this.props.smoothScroll ?? true) {
+      const lerp = {
+        target: window.scrollY, current: window.scrollY, raf: 0,
+        max: () => document.documentElement.scrollHeight - window.innerHeight,
+      };
+      const loop = () => {
+        lerp.current += (lerp.target - lerp.current) * 0.085;
+        if (Math.abs(lerp.target - lerp.current) < 0.4) { lerp.current = lerp.target; lerp.raf = 0; }
+        else lerp.raf = requestAnimationFrame(loop);
+        window.scrollTo(0, lerp.current);
+      };
+      lerp.start = () => { if (!lerp.raf) lerp.raf = requestAnimationFrame(loop); };
+      this.onWheel = (e) => {
+        if (e.ctrlKey) return;
+        e.preventDefault();
+        lerp.target = Math.max(0, Math.min(lerp.target + e.deltaY, lerp.max()));
+        if (!lerp.raf) lerp.raf = requestAnimationFrame(loop);
+      };
+      this.onScrollSync = () => { if (!lerp.raf) { lerp.target = window.scrollY; lerp.current = window.scrollY; } };
+      window.addEventListener("wheel", this.onWheel, { passive: false });
+      window.addEventListener("scroll", this.onScrollSync, { passive: true });
+      this.lerp = lerp;
+    }
+  }
+  componentWillUnmount() {
+    if (this.io) this.io.disconnect();
+    if (this.onWheel) window.removeEventListener("wheel", this.onWheel);
+    if (this.onScrollSync) window.removeEventListener("scroll", this.onScrollSync);
+  }
+}
+</script>
+</body>
+</html>
