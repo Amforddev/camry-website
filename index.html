@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -169,94 +171,357 @@ button:active, .interactive-btn:active {
   border-color: #0B0C0C !important;
 }
 
-.stepper-btn {
-  transition: all 0.18s ease !important;
+/* Mobile & Responsive Enhancements */
+.app-container {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #D8D7D2;
+  padding: clamp(10px, 2.5vw, 40px);
+  font-family: 'Familjen Grotesk', sans-serif;
+  color: #0B0C0C;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 28px);
+  position: relative;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
-.stepper-btn:hover {
-  transform: scale(1.15);
-  background: rgba(237,235,228,0.2) !important;
+
+.section-card {
+  box-sizing: border-box;
+  border-radius: clamp(20px, 3.5vw, 36px);
+  padding: clamp(20px, 4vw, 64px) clamp(16px, 3.5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+  overflow: hidden;
 }
-.stepper-btn:active {
-  transform: scale(0.9);
+
+.nav-bar-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  width: 100%;
+}
+
+.nav-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-links-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding: 2px 0;
+}
+.nav-links-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.step-badge {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(237, 235, 228, 0.15);
+  color: #EDEBE4;
+  white-space: nowrap !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(20px, 3.5vw, 44px);
+  align-items: center;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 4px;
+  border-bottom: 1px solid rgba(237, 235, 228, 0.15);
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.model-switcher-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(11, 12, 12, 0.7);
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 235, 228, 0.2);
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+}
+
+.model-switcher-btn {
+  flex: 1 1 0;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(11px, 2.5vw, 12.5px);
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opt-card {
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.opt-card:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 769px) {
+  .nav-bar-wrapper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .nav-top-bar {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-links-scroll {
+    flex: 1;
+    justify-content: flex-start;
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-bar-wrapper {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .nav-top-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+  }
+  .nav-links-scroll {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    padding: 2px 0 6px !important;
+  }
+  .hero-headline-num {
+    font-size: 11px !important;
+    min-width: 20px;
+  }
+  .hero-headline-text {
+    font-size: clamp(34px, 9.5vw, 56px) !important;
+    line-height: 0.95 !important;
+  }
+  .hero-headline-desc {
+    font-size: 10px !important;
+    max-width: 100% !important;
+    line-height: 1.4 !important;
+  }
+  .hero-badge-circ {
+    width: 80px !important;
+    height: 80px !important;
+    left: -12px !important;
+    top: 24px !important;
+  }
+  .model-switcher-pill {
+    max-width: 100% !important;
+    padding: 4px;
+  }
+  .model-switcher-btn {
+    padding: 8px 8px !important;
+    font-size: 11.5px !important;
+  }
+  .config-bottom-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+  }
+  .config-actions-row {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  .config-add-btn {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+  }
+  .cart-drawer-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+  }
+  .spec-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    padding: 12px 2px !important;
+  }
+  .nav-pill {
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+  }
+  .waitlist-input-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .waitlist-input-box {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: 50px !important;
+    box-sizing: border-box !important;
+  }
+  .waitlist-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 50px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 8px !important;
+    gap: 12px !important;
+  }
+  .section-card {
+    border-radius: 22px !important;
+    padding: 22px 14px !important;
+    gap: 24px !important;
+  }
+  .hero-headline-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
 }
 </style>
 </helmet>
-<div style="box-sizing:border-box;min-height:100vh;background:#D8D7D2;padding:clamp(12px,3vw,40px);font-family:'Familjen Grotesk',sans-serif;color:#0B0C0C;display:flex;flex-direction:column;gap:clamp(14px,2vw,28px);position:relative">
+<div class="app-container">
 
   <!-- HOME / HERO SECTION EXACT FROM https://camry.ajianlabs.com/ -->
-  <div data-screen-label="Home" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(20px,3vw,36px) clamp(18px,3vw,44px) clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:24px;min-height:calc(100dvh - 80px)">
+  <div data-screen-label="Home" class="section-card" style="background:#F1F0EB;min-height:calc(100dvh - 80px)">
     <!-- Header Nav -->
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;min-width:0">
-        <div style="display:flex;align-items:center;gap:12px;margin-right:12px;cursor:pointer" onClick="{{ navHome }}">
-          <svg viewBox="0 0 104 104" width="30" height="30"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0" class="pulse-dot"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
-          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">camry</span>
+    <div class="nav-bar-wrapper">
+      <div class="nav-top-bar">
+        <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ navHome }}">
+          <svg viewBox="0 0 104 104" width="28" height="28"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0" class="pulse-dot"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">camry</span>
         </div>
-        <nav style="display:flex;flex-wrap:wrap;gap:8px;font-size:clamp(13px,1.6vw,15px);min-width:0">
-          <span class="nav-pill" onClick="{{ navHome }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid #0B0C0C;border-radius:999px;cursor:pointer;background:#0B0C0C;color:#F1F0EB">Home</span>
-          <span class="nav-pill" onClick="{{ navProduct }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Product</span>
-          <span class="nav-pill" onClick="{{ navCustomize }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Customize</span>
-          <span class="nav-pill" onClick="{{ navSectors }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Sectors</span>
-          <span class="nav-pill" onClick="{{ navFaq }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">FAQ</span>
-        </nav>
+
+        <div class="nav-actions-group">
+          <!-- Cart Trigger Button -->
+          <button class="btn-cart interactive-btn" onClick="{{ toggleCart }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid #0B0C0C;border-radius:999px;background:transparent;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.04em;color:#0B0C0C;white-space:nowrap;flex-shrink:0" style-hover="background:#0B0C0C;color:#F1F0EB">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+            <span>Cart</span>
+            <span style="display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#0B0C0C;color:#F1F0EB;font-size:10px;font-weight:700">{{ cartBadgeText }}</span>
+          </button>
+          <span class="interactive-btn" onClick="{{ navContact }}" style="cursor:pointer;white-space:nowrap;padding:9px clamp(14px,1.8vw,22px);border:1px solid #0B0C0C;border-radius:999px;font-size:14px;background:transparent;flex-shrink:0" style-hover="background:#0B0C0C;color:#F1F0EB">Contact</span>
+        </div>
       </div>
 
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <!-- Cart Trigger Button -->
-        <button class="btn-cart interactive-btn" onClick="{{ toggleCart }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid #0B0C0C;border-radius:999px;background:transparent;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.04em;color:#0B0C0C" style-hover="background:#0B0C0C;color:#F1F0EB">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
-          <span>Cart</span>
-          <span style="display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#0B0C0C;color:#F1F0EB;font-size:10px;font-weight:700">{{ cartBadgeText }}</span>
-        </button>
-        <span style="padding:10px 16px;border:1px solid rgba(11,12,12,.35);border-radius:999px;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.06em">EN</span>
-        <span class="interactive-btn" onClick="{{ navContact }}" style="cursor:pointer;white-space:nowrap;padding:11px clamp(16px,2vw,24px);border:1px solid #0B0C0C;border-radius:999px;font-size:15px;background:transparent" style-hover="background:#0B0C0C;color:#F1F0EB">Contact Us</span>
-      </div>
+      <nav class="nav-links-scroll">
+        <span class="nav-pill" onClick="{{ navHome }}" style="padding:9px clamp(12px,1.8vw,20px);border:1px solid #0B0C0C;border-radius:999px;cursor:pointer;background:#0B0C0C;color:#F1F0EB;white-space:nowrap;flex-shrink:0">Home</span>
+        <span class="nav-pill" onClick="{{ navProduct }}" style="padding:9px clamp(12px,1.8vw,20px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0" style-hover="border-color:#0B0C0C">Product</span>
+        <span class="nav-pill" onClick="{{ navCustomize }}" style="padding:9px clamp(12px,1.8vw,20px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0" style-hover="border-color:#0B0C0C">Customize</span>
+        <span class="nav-pill" onClick="{{ navSectors }}" style="padding:9px clamp(12px,1.8vw,20px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0" style-hover="border-color:#0B0C0C">Sectors</span>
+        <span class="nav-pill" onClick="{{ navFaq }}" style="padding:9px clamp(12px,1.8vw,20px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0" style-hover="border-color:#0B0C0C">FAQ</span>
+      </nav>
     </div>
 
     <!-- Hero Content matching https://camry.ajianlabs.com/ -->
-    <div style="display:flex;flex-wrap:wrap;gap:40px clamp(24px,3.5vw,56px);flex:1">
-      <div style="flex:1.15 1 440px;display:flex;flex-direction:column;gap:clamp(24px,3vw,34px);min-width:0;padding-top:12px">
-        <div style="display:flex;flex-direction:column;gap:26px">
-          <div data-reveal="0" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
-            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">01</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Sovereign&nbsp;</span>
-            <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:170px;line-height:1.5">CUT AI SPEND TO A ONE-TIME PURCHASE</span>
+    <div style="display:flex;flex-wrap:wrap;gap:32px clamp(20px,3.5vw,56px);flex:1">
+      <div style="flex:1.15 1 320px;display:flex;flex-direction:column;gap:clamp(20px,3vw,34px);min-width:0;padding-top:8px">
+        <div style="display:flex;flex-direction:column;gap:clamp(16px,2.5vw,26px)">
+          <div data-reveal="0" class="hero-headline-row" style="display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap">
+            <span class="hero-headline-num" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">01</span>
+            <span class="hero-headline-text" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Sovereign&nbsp;</span>
+            <span class="hero-headline-desc" style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:170px;line-height:1.5">CUT AI SPEND TO A ONE-TIME PURCHASE</span>
           </div>
-          <div data-reveal="90" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
-            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">02</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">AI</span>
-            <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">RUN 120B-CLASS MODELS ON YOUR OWN HARDWARE</span>
+          <div data-reveal="90" class="hero-headline-row" style="display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap">
+            <span class="hero-headline-num" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">02</span>
+            <span class="hero-headline-text" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">AI</span>
+            <span class="hero-headline-desc" style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">RUN 120B-CLASS MODELS ON YOUR OWN HARDWARE</span>
           </div>
-          <div data-reveal="180" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
-            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">03</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Appliance</span>
-            <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">CAMRY ONE · BATCH 01 · <i>SHIPS</i> 2027</span>
+          <div data-reveal="180" class="hero-headline-row" style="display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap">
+            <span class="hero-headline-num" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">03</span>
+            <span class="hero-headline-text" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Appliance</span>
+            <span class="hero-headline-desc" style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">CAMRY ONE · BATCH 01 · <i>SHIPS</i> 2027</span>
           </div>
         </div>
 
         <div style="height:1px;background:linear-gradient(90deg,#0B0C0C,rgba(11,12,12,0));max-width:440px"></div>
 
-        <div data-reveal="120" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
-          <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One dark render" style="width:150px;height:66px;object-fit:cover;border-radius:999px">
-          <p style="margin:0;max-width:340px;font-size:14.5px;line-height:1.5;color:rgba(11,12,12,.85);text-align:justify">Enterprise AI today means paying per seat, per month, in dollars, forever. Camry One is a plug-in appliance that runs large AI models on your own hardware: buy it once, your whole team uses it, and you install ready-made agents for your sector, legal, medical, government and more, from the Camry marketplace.</p>
+        <div data-reveal="120" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One dark render" style="width:clamp(120px,25vw,150px);height:auto;aspect-ratio:150/66;object-fit:cover;border-radius:999px">
+          <p style="margin:0;max-width:340px;font-size:clamp(13.5px,2vw,14.5px);line-height:1.5;color:rgba(11,12,12,.85);text-align:justify">Enterprise AI today means paying per seat, per month, in dollars, forever. Camry One is a plug-in appliance that runs large AI models on your own hardware: buy it once, your whole team uses it, and you install ready-made agents for your sector, legal, medical, government and more, from the Camry marketplace.</p>
         </div>
 
         <!-- Waitlist Form -->
         <div data-reveal="200" style="display:flex;flex-direction:column;gap:12px">
           <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
-            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-              <div style="display:flex;align-items:center;border:1.5px solid #0B0C0C;border-radius:999px;padding:6px 6px 6px 26px;gap:8px;flex:1;min-width:260px;max-width:420px;background:#F1F0EB">
+            <div class="waitlist-input-row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <div class="waitlist-input-box" style="display:flex;align-items:center;border:1.5px solid #0B0C0C;border-radius:999px;padding:6px 10px 6px 20px;gap:8px;flex:1;min-width:min(100%,240px);max-width:420px;background:#F1F0EB">
                 <input class="light-input" value="{{ email }}" onChange="{{ onEmail }}" onKeyDown="{{ onKey }}" ref="{{ inputRef }}" type="email" placeholder="WORK EMAIL" style="flex:1;border:none;outline:none;background:transparent;font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.05em;color:#0B0C0C;min-width:0">
-                <span class="icon-arrow" style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(11,12,12,.5);font-weight:600">/ / / ↗</span>
+                <span class="icon-arrow" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.5);font-weight:600">/ / / ↗</span>
               </div>
-              <button class="interactive-btn btn-arrow" onClick="{{ join }}" style="background:#0B0C0C;color:#F1F0EB;border:none;border-radius:999px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:16px;padding:16px 34px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px" style-hover="background:#5FA8E0;color:#0B0C0C">
+              <button class="interactive-btn btn-arrow waitlist-btn" onClick="{{ join }}" style="background:#0B0C0C;color:#F1F0EB;border:none;border-radius:999px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px;padding:14px 28px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px" style-hover="background:#5FA8E0;color:#0B0C0C">
                 <span>Join Waitlist</span>
                 <span class="icon-arrow">→</span>
               </button>
             </div>
           </sc-if>
           <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #0B0C0C;border-radius:999px;padding:16px 28px;max-width:480px;background:#0B0C0C;color:#F1F0EB;font-size:16px;font-weight:600">
+            <div style="display:flex;align-items:center;gap:12px;border:1.5px solid #0B0C0C;border-radius:999px;padding:14px 22px;max-width:480px;background:#0B0C0C;color:#F1F0EB;font-size:14.5px;font-weight:600">
               <span class="icon-sparkle">✳</span> You're on the list. We'll write when Camry One ships.
             </div>
           </sc-if>
@@ -264,11 +529,11 @@ button:active, .interactive-btn:active {
         </div>
 
         <div data-reveal="260" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-          <div style="display:flex;flex-direction:column;gap:4px">
-            <span style="font-size:17px">Reserve pricing today is</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:32px">$4,100 <span style="font-size:17px;font-weight:400;color:rgba(11,12,12,.6)">/ per unit</span></span>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:15px">Reserve pricing today is</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(26px,4.5vw,32px)">$4,100 <span style="font-size:15px;font-weight:400;color:rgba(11,12,12,.6)">/ per unit</span></span>
           </div>
-          <button class="btn-gear interactive-btn" onClick="{{ navCustomize }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border:1px solid #0B0C0C;border-radius:999px;background:transparent;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px" style-hover="background:#0B0C0C;color:#F1F0EB">
+          <button class="btn-gear interactive-btn" onClick="{{ navCustomize }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid #0B0C0C;border-radius:999px;background:transparent;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:14px" style-hover="background:#0B0C0C;color:#F1F0EB">
             <span>Customize Specs</span>
             <span class="icon-gear">⚙</span>
           </button>
@@ -276,29 +541,29 @@ button:active, .interactive-btn:active {
       </div>
 
       <!-- Hero Visual Side matching https://camry.ajianlabs.com/ -->
-      <div style="flex:0.85 1 min(100%,340px);display:flex;flex-direction:column;gap:18px;min-width:0">
-        <div data-reveal="100" style="position:relative;flex:1;min-height:clamp(300px,60vw,420px);display:flex">
+      <div style="flex:0.85 1 min(100%,300px);display:flex;flex-direction:column;gap:18px;min-width:0">
+        <div data-reveal="100" style="position:relative;flex:1;min-height:clamp(240px,50vw,420px);display:flex">
           <div style="position:relative;flex:1;border-radius:24px;overflow:hidden;background:#101214">
             <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%">
           </div>
-          <svg viewBox="0 0 160 160" width="130" height="130" style="width:clamp(92px,12vw,130px);height:auto;position:absolute;left:clamp(-58px,-5vw,-26px);top:38%;filter:drop-shadow(0 2px 8px rgba(11,12,12,.12))">
+          <svg class="hero-badge-circ" viewBox="0 0 160 160" width="130" height="130" style="width:clamp(86px,12vw,130px);height:auto;position:absolute;left:clamp(-36px,-4vw,-18px);top:35%;filter:drop-shadow(0 2px 8px rgba(11,12,12,.12))">
             <circle cx="80" cy="80" r="78" fill="#F1F0EB"></circle>
             <circle cx="80" cy="80" r="9" fill="#0B0C0C"></circle>
             <path id="camry-circ" d="M80,22 a58,58 0 1,1 -0.01,0" fill="none"></path>
             <text style="font-family:'Poppins',sans-serif;font-size:12.5px;letter-spacing:.18em;fill:#0B0C0C"><textPath href="#camry-circ">intelligence ✳ on-premise ✳ </textPath></text>
           </svg>
         </div>
-        <div data-reveal="200" style="display:flex;flex-direction:column;gap:14px">
-          <span style="align-self:flex-end;font-size:13.5px;color:rgba(11,12,12,.6)">ajian labs / hardware / camry-one</span>
+        <div data-reveal="200" style="display:flex;flex-direction:column;gap:12px">
+          <span style="align-self:flex-end;font-size:12.5px;color:rgba(11,12,12,.6)">ajian labs / hardware / camry-one</span>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px">Camry One</span>
-            <span style="width:36px;height:36px;border:1px solid rgba(11,12,12,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px">⌝</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,4vw,30px);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px">Camry One</span>
+            <span style="width:34px;height:34px;border:1px solid rgba(11,12,12,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">⌝</span>
           </div>
-          <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.08em;color:rgba(11,12,12,.65)">PRE-ORDER · FIRST 100 UNITS · LAGOS FIRST</span>
-          <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> 120B MoE, local</span>
-            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Agent marketplace</span>
-            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> One-time cost</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.08em;color:rgba(11,12,12,.65)">PRE-ORDER · FIRST 100 UNITS · LAGOS FIRST</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:8px 14px;font-size:13px"><span class="icon-sparkle">✦</span> 120B MoE, local</span>
+            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:8px 14px;font-size:13px"><span class="icon-sparkle">✦</span> Agent marketplace</span>
+            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:8px 14px;font-size:13px"><span class="icon-sparkle">✦</span> One-time cost</span>
           </div>
         </div>
       </div>
@@ -306,46 +571,46 @@ button:active, .interactive-btn:active {
   </div>
 
   <!-- PRODUCT SECTION -->
-  <div ref="{{ productRef }}" data-screen-label="Product" style="box-sizing:border-box;background:#0B0C0C;color:#EDEBE4;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:56px">
-    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">The appliance.</h2>
-      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">01 / PRODUCT</span>
+  <div ref="{{ productRef }}" data-screen-label="Product" class="section-card" style="background:#0B0C0C;color:#EDEBE4">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">The appliance.</h2>
+      <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.14em;color:rgba(237,235,228,.55)">01 / PRODUCT</span>
     </div>
     
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,56px);align-items:center">
-      <img data-reveal="80" src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance, port side" style="width:100%;border-radius:24px;display:block">
+    <div class="product-grid">
+      <img data-reveal="80" src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance, port side" style="width:100%;border-radius:20px;display:block">
       <div style="display:flex;flex-direction:column">
-        <div data-reveal="0" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Model</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">120B MoE + TASK MODELS</span></div>
-        <div data-reveal="60" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Connectivity</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">LAN · FULLY OFFLINE</span></div>
-        <div data-reveal="120" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Concurrency</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">8 SEATS PER UNIT</span></div>
-        <div data-reveal="180" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Agents</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">SECTOR MARKETPLACE · LEGAL FIRST</span></div>
-        <div data-reveal="240" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px"><span style="font-size:18px">Power</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">RUNS ON A DESK, NOT A DATACENTER</span></div>
+        <div data-reveal="0" class="spec-row"><span style="font-size:16px">Model</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.8)">120B MoE + TASK MODELS</span></div>
+        <div data-reveal="60" class="spec-row"><span style="font-size:16px">Connectivity</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.8)">LAN · FULLY OFFLINE</span></div>
+        <div data-reveal="120" class="spec-row"><span style="font-size:16px">Concurrency</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.8)">8 SEATS PER UNIT</span></div>
+        <div data-reveal="180" class="spec-row"><span style="font-size:16px">Agents</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.8)">SECTOR MARKETPLACE · LEGAL FIRST</span></div>
+        <div data-reveal="240" class="spec-row" style="border-bottom:none"><span style="font-size:16px">Power</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.8)">RUNS ON A DESK, NOT A DATACENTER</span></div>
       </div>
     </div>
 
     <!-- Product Tier Overview Cards -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px">
-      <div class="card-hoverable" data-reveal="0" style="border:1px solid rgba(237,235,228,.25);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">
+      <div class="card-hoverable" data-reveal="0" style="border:1px solid rgba(237,235,228,.25);border-radius:22px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.12em;color:rgba(237,235,228,.6)">CAMRY ONE</span>
           <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(237,235,228,.1);border:1px solid rgba(237,235,228,.2)">BASE $4,100</span>
         </div>
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px">$4,100</span>
-        <span style="font-size:16px;color:rgba(237,235,228,.75);line-height:1.5">One-time hardware purchase for a whole team. Replaces per-seat AI subscriptions.</span>
-        <button class="btn-gear interactive-btn" onClick="{{ selectModelOne }}" style="margin-top:auto;cursor:pointer;padding:12px 20px;border:1px solid rgba(237,235,228,.35);border-radius:999px;background:transparent;color:#EDEBE4;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4;color:#0B0C0C">
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4vw,44px)">$4,100</span>
+        <span style="font-size:15px;color:rgba(237,235,228,.75);line-height:1.5">One-time hardware purchase for a whole team. Replaces per-seat AI subscriptions.</span>
+        <button class="btn-gear interactive-btn" onClick="{{ selectModelOne }}" style="margin-top:auto;cursor:pointer;padding:12px 20px;border:1px solid rgba(237,235,228,.35);border-radius:999px;background:transparent;color:#EDEBE4;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4;color:#0B0C0C">
           <span>Configure Camry One</span>
           <span class="icon-gear">⚙</span>
         </button>
       </div>
 
-      <div class="card-hoverable" data-reveal="90" style="border:1px solid rgba(155,209,255,.35);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px;background:#171A1F">
+      <div class="card-hoverable" data-reveal="90" style="border:1px solid rgba(155,209,255,.35);border-radius:22px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px;background:#171A1F">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.12em;color:#9BD1FF">CAMRY ONE PRO</span>
           <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(155,209,255,.15);border:1px solid rgba(155,209,255,.3);color:#9BD1FF">BASE $5,900</span>
         </div>
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px;color:#9BD1FF">$5,900</span>
-        <span style="font-size:16px;color:rgba(237,235,228,.75);line-height:1.5">Higher throughput, larger context, priority support. For firms that run on documents.</span>
-        <button class="btn-gear interactive-btn" onClick="{{ selectModelPro }}" style="margin-top:auto;cursor:pointer;padding:12px 20px;border:1px solid #9BD1FF;border-radius:999px;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4;border-color:#EDEBE4">
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4vw,44px);color:#9BD1FF">$5,900</span>
+        <span style="font-size:15px;color:rgba(237,235,228,.75);line-height:1.5">Higher throughput, larger context, priority support. For firms that run on documents.</span>
+        <button class="btn-gear interactive-btn" onClick="{{ selectModelPro }}" style="margin-top:auto;cursor:pointer;padding:12px 20px;border:1px solid #9BD1FF;border-radius:999px;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4;border-color:#EDEBE4">
           <span>Configure Camry One Pro</span>
           <span class="icon-gear">⚙</span>
         </button>
@@ -353,24 +618,24 @@ button:active, .interactive-btn:active {
     </div>
 
     <!-- HARDWARE CONFIGURATOR STUDIO & DYNAMIC PRICING -->
-    <div ref="{{ customizeRef }}" data-reveal="100" style="border:1px solid rgba(237,235,228,.2);border-radius:28px;padding:clamp(22px,3.5vw,44px);background:rgba(23,26,31,.8);display:flex;flex-direction:column;gap:36px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;border-bottom:1px solid rgba(237,235,228,.15);padding-bottom:24px">
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,3.2vw,42px);letter-spacing:-0.01em">Customize Your Appliance</h3>
-          <p style="margin:0;font-size:16px;color:rgba(237,235,228,.75);max-width:680px">Select base appliance model, scale high-bandwidth unified RAM, and choose NVMe enterprise storage. Base price includes standard memory and fast storage.</p>
+    <div ref="{{ customizeRef }}" data-reveal="100" class="configurator-box" style="border:1px solid rgba(237,235,228,.2);border-radius:24px;padding:clamp(18px,3.5vw,44px);background:rgba(23,26,31,.8);display:flex;flex-direction:column;gap:30px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;border-bottom:1px solid rgba(237,235,228,.15);padding-bottom:20px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,3.2vw,40px);letter-spacing:-0.01em">Customize Your Appliance</h3>
+          <p style="margin:0;font-size:14.5px;color:rgba(237,235,228,.75);max-width:680px">Select base appliance model, scale high-bandwidth unified RAM, and choose NVMe enterprise storage. Base price includes standard memory and fast storage.</p>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;background:rgba(11,12,12,.6);padding:6px;border-radius:999px;border:1px solid rgba(237,235,228,.2)">
-          <button class="interactive-btn" onClick="{{ selectModelOne }}" style="cursor:pointer;padding:8px 20px;border-radius:999px;border:none;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.05em;font-weight:600;background:{{ isModelOneBg }};color:{{ isModelOneColor }}">Camry One ($4,100)</button>
-          <button class="interactive-btn" onClick="{{ selectModelPro }}" style="cursor:pointer;padding:8px 20px;border-radius:999px;border:none;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.05em;font-weight:600;background:{{ isModelProBg }};color:{{ isModelProColor }}">Camry One Pro ($5,900)</button>
+        <div class="model-toggle-pill" style="display:flex;align-items:center;gap:6px;background:rgba(11,12,12,.6);padding:5px;border-radius:999px;border:1px solid rgba(237,235,228,.2)">
+          <button class="interactive-btn" onClick="{{ selectModelOne }}" style="cursor:pointer;padding:7px 16px;border-radius:999px;border:none;font-family:'Poppins',sans-serif;font-size:11.5px;letter-spacing:.04em;font-weight:600;background:{{ isModelOneBg }};color:{{ isModelOneColor }}">Camry One ($4,100)</button>
+          <button class="interactive-btn" onClick="{{ selectModelPro }}" style="cursor:pointer;padding:7px 16px;border-radius:999px;border:none;font-family:'Poppins',sans-serif;font-size:11.5px;letter-spacing:.04em;font-weight:600;background:{{ isModelProBg }};color:{{ isModelProColor }}">Camry One Pro ($5,900)</button>
         </div>
       </div>
 
       <!-- Configurator Step 1: Memory Selection -->
       <div style="display:flex;flex-direction:column;gap:18px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-family:'Poppins',sans-serif;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(237,235,228,.15);color:#EDEBE4">STEP 1</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px">High-Bandwidth Unified RAM</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0">
+            <span class="step-badge">STEP 1</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(18px,2.8vw,22px)">High-Bandwidth Unified RAM</span>
           </div>
           <span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.6)">Required for concurrent seat count & context size</span>
         </div>
@@ -392,9 +657,9 @@ button:active, .interactive-btn:active {
       <!-- Configurator Step 2: Storage Selection -->
       <div style="display:flex;flex-direction:column;gap:18px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
-          <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-family:'Poppins',sans-serif;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(237,235,228,.15);color:#EDEBE4">STEP 2</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px">Enterprise NVMe Storage</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0">
+            <span class="step-badge">STEP 2</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(18px,2.8vw,22px)">Enterprise NVMe Storage</span>
           </div>
           <span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.6)">For local document repository & agent knowledge bases</span>
         </div>
@@ -414,9 +679,9 @@ button:active, .interactive-btn:active {
       </div>
 
       <!-- Live Dynamic Price Calculator Summary Bar & Add To Cart -->
-      <div style="border-top:1px solid rgba(237,235,228,.15);padding-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+      <div class="config-bottom-bar" style="border-top:1px solid rgba(237,235,228,.15);padding-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
         <div style="display:flex;flex-direction:column;gap:6px">
-          <div style="display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.7)">
+          <div style="display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.7);flex-wrap:wrap">
             <span>BASE: ${{ currentBasePrice }}</span>
             <span>+</span>
             <span>RAM: ${{ currentRamDelta }}</span>
@@ -430,7 +695,7 @@ button:active, .interactive-btn:active {
           <span style="font-size:13.5px;color:rgba(237,235,228,.65)">Includes {{ currentModelName }} appliance, {{ currentRamLabel }}, and {{ currentStorageLabel }}</span>
         </div>
 
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div class="config-actions-row" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <!-- Quantity Stepper -->
           <div style="display:flex;align-items:center;border:1px solid rgba(237,235,228,.3);border-radius:999px;background:rgba(11,12,12,.5);padding:4px 8px;gap:8px">
             <button class="stepper-btn" onClick="{{ decQty }}" style="cursor:pointer;width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:#EDEBE4;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center" style-hover="background:rgba(237,235,228,.15)">−</button>
@@ -439,7 +704,7 @@ button:active, .interactive-btn:active {
           </div>
 
           <!-- Add To Cart Button -->
-          <button class="btn-cart interactive-btn" onClick="{{ addToCart }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:16px;white-space:nowrap" style-hover="background:#EDEBE4">
+          <button class="btn-cart interactive-btn config-add-btn" onClick="{{ addToCart }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:16px;white-space:nowrap" style-hover="background:#EDEBE4">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
             <span>Add to Cart</span>
           </button>
@@ -449,18 +714,18 @@ button:active, .interactive-btn:active {
   </div>
 
   <!-- SECTORS SECTION -->
-  <div ref="{{ sectorsRef }}" data-screen-label="Sectors" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:48px">
-    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1.05;max-width:900px">Agents for your sector, from our marketplace.</h2>
-      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">02 / SECTORS</span>
+  <div ref="{{ sectorsRef }}" data-screen-label="Sectors" class="section-card" style="background:#F1F0EB">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.6vw,72px);letter-spacing:-0.02em;line-height:1.05;max-width:900px">Agents for your sector, from our marketplace.</h2>
+      <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.14em;color:rgba(11,12,12,.55)">02 / SECTORS</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px">
       <sc-for list="{{ sectorCards }}" as="s" hint-placeholder-count="6">
-        <div class="sector-card card-hoverable" data-reveal="{{ s.delay }}" style="border:1px solid rgba(11,12,12,.3);border-radius:24px;padding:clamp(22px,2.5vw,30px);display:flex;flex-direction:column;gap:44px;cursor:pointer" style-hover="background:#0B0C0C;color:#F1F0EB">
+        <div class="sector-card card-hoverable" data-reveal="{{ s.delay }}" style="border:1px solid rgba(11,12,12,.3);border-radius:22px;padding:clamp(18px,2.5vw,30px);display:flex;flex-direction:column;gap:36px;cursor:pointer" style-hover="background:#0B0C0C;color:#F1F0EB">
           <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.1em;opacity:.6">{{ s.num }}</span>
           <div style="display:flex;flex-direction:column;gap:8px">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px">{{ s.name }}</span>
-            <span style="font-size:15px;opacity:.75;line-height:1.5">{{ s.blurb }}</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(22px,3.5vw,26px)">{{ s.name }}</span>
+            <span style="font-size:14.5px;opacity:.75;line-height:1.5">{{ s.blurb }}</span>
           </div>
         </div>
       </sc-for>
@@ -468,20 +733,20 @@ button:active, .interactive-btn:active {
   </div>
 
   <!-- FAQ SECTION -->
-  <div ref="{{ faqRef }}" data-screen-label="FAQ" style="box-sizing:border-box;background:#0B0C0C;color:#EDEBE4;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:48px">
-    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Questions.</h2>
-      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">03 / FAQ</span>
+  <div ref="{{ faqRef }}" data-screen-label="FAQ" class="section-card" style="background:#0B0C0C;color:#EDEBE4">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(36px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Questions.</h2>
+      <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.14em;color:rgba(237,235,228,.55)">03 / FAQ</span>
     </div>
     <div style="display:flex;flex-direction:column;max-width:960px">
       <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
         <div class="faq-row" data-reveal="{{ f.delay }}" style="border-bottom:1px solid rgba(237,235,228,.2);border-radius:12px">
-          <div onClick="{{ f.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 8px;cursor:pointer">
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(18px,2.2vw,22px)">{{ f.q }}</span>
-            <span class="icon-sparkle" style="font-family:'Poppins',sans-serif;font-size:20px;color:#9BD1FF;transition:transform .2s ease">{{ f.icon }}</span>
+          <div onClick="{{ f.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 4px;cursor:pointer">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(16.5px,2.2vw,22px);line-height:1.3">{{ f.q }}</span>
+            <span class="icon-sparkle" style="font-family:'Poppins',sans-serif;font-size:18px;color:#9BD1FF;transition:transform .2s ease;flex-shrink:0">{{ f.icon }}</span>
           </div>
           <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;padding:0 8px 26px;font-size:17px;line-height:1.6;color:rgba(237,235,228,.8);max-width:760px">{{ f.a }}</p>
+            <p style="margin:0;padding:0 4px 20px;font-size:15px;line-height:1.6;color:rgba(237,235,228,.8);max-width:760px">{{ f.a }}</p>
           </sc-if>
         </div>
       </sc-for>
@@ -489,35 +754,35 @@ button:active, .interactive-btn:active {
   </div>
 
   <!-- CONTACT SECTION -->
-  <div ref="{{ contactRef }}" data-screen-label="Contact" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:56px">
-    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Talk to the founders.</h2>
-      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">04 / CONTACT</span>
+  <div ref="{{ contactRef }}" data-screen-label="Contact" class="section-card" style="background:#F1F0EB">
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Talk to the founders.</h2>
+      <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.14em;color:rgba(11,12,12,.55)">04 / CONTACT</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
-      <div data-reveal="60" style="display:flex;flex-direction:column;gap:clamp(14px,2vw,28px)">
-        <p style="margin:0;font-size:19px;line-height:1.6;color:rgba(11,12,12,.85);max-width:520px">Piloting Camry in your firm, clinic, or agency? Write to us directly. We answer every email ourselves.</p>
-        <a href="mailto:business@ajianlabs.com" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,2.8vw,42px);letter-spacing:-0.01em;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;overflow-wrap:anywhere">business@ajianlabs.com</a>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Pilot programs</span>
-          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Investors</span>
-          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Marketplace partners</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px);align-items:start">
+      <div data-reveal="60" style="display:flex;flex-direction:column;gap:clamp(12px,2vw,24px)">
+        <p style="margin:0;font-size:clamp(16px,2.2vw,19px);line-height:1.6;color:rgba(11,12,12,.85);max-width:520px">Piloting Camry in your firm, clinic, or agency? Write to us directly. We answer every email ourselves.</p>
+        <a href="mailto:business@ajianlabs.com" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2.8vw,42px);letter-spacing:-0.01em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere">business@ajianlabs.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:8px 14px;font-size:13px"><span class="icon-sparkle">✦</span> Pilot programs</span>
+          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:8px 14px;font-size:13px"><span class="icon-sparkle">✦</span> Investors</span>
+          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:8px 14px;font-size:13px"><span class="icon-sparkle">✦</span> Marketplace partners</span>
         </div>
       </div>
       <div data-reveal="140" style="display:flex;flex-direction:column">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Founders</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7);text-align:right">FRANCIS IGBRIKI · AMFORD DAMILOLA</span></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Company</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7)">AJIAN LABS</span></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Base</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7)">LAGOS, NIGERIA</span></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px"><span style="font-size:17px">Response</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7)">WITHIN 48 HOURS</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:16px 2px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:15.5px">Founders</span><span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(11,12,12,.7);text-align:right">FRANCIS IGBRIKI · AMFORD DAMILOLA</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:16px 2px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:15.5px">Company</span><span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(11,12,12,.7)">AJIAN LABS</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:16px 2px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:15.5px">Base</span><span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(11,12,12,.7)">LAGOS, NIGERIA</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:16px 2px"><span style="font-size:15.5px">Response</span><span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(11,12,12,.7)">WITHIN 48 HOURS</span></div>
       </div>
     </div>
-    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(11,12,12,.2);padding-top:32px">
-      <div style="display:flex;align-items:center;gap:12px">
-        <svg viewBox="0 0 104 104" width="26" height="26"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0" class="pulse-dot"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px">camry</span>
+    <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(11,12,12,.2);padding-top:24px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg viewBox="0 0 104 104" width="24" height="24"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0" class="pulse-dot"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">camry</span>
       </div>
-      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.1em;color:rgba(11,12,12,.7)">INTELLIGENCE, ON-PREMISE.</span>
-      <span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(11,12,12,.5)">AJIAN LABS © 2026</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.1em;color:rgba(11,12,12,.7)">INTELLIGENCE, ON-PREMISE.</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:11.5px;color:rgba(11,12,12,.5)">AJIAN LABS © 2026</span>
     </div>
   </div>
 
@@ -525,29 +790,29 @@ button:active, .interactive-btn:active {
   <sc-if value="{{ isCartOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;inset:0;z-index:999;display:flex;justify-content:flex-end;background:rgba(11,12,12,.65);backdrop-filter:blur(4px)">
       <div onClick="{{ closeCart }}" style="position:absolute;inset:0;cursor:pointer"></div>
-      <div style="position:relative;width:100%;max-width:480px;height:100%;background:#101216;color:#EDEBE4;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,.5);box-sizing:border-box;overflow:hidden">
+      <div class="cart-drawer-panel" style="position:relative;width:100%;max-width:480px;height:100%;background:#101216;color:#EDEBE4;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,.5);box-sizing:border-box;overflow:hidden">
         
         <!-- Cart Header -->
-        <div style="padding:24px 28px;border-bottom:1px solid rgba(237,235,228,.15);display:flex;align-items:center;justify-content:space-between">
+        <div style="padding:clamp(16px,3vw,24px) clamp(16px,3.5vw,28px);border-bottom:1px solid rgba(237,235,228,.15);display:flex;align-items:center;justify-content:space-between">
           <div style="display:flex;align-items:center;gap:10px">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BD1FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
-            <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px">Hardware Cart</h3>
+            <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(19px,3vw,22px)">Hardware Cart</h3>
             <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(155,209,255,.15);color:#9BD1FF">{{ cartCount }} item(s)</span>
           </div>
           <button class="interactive-btn" onClick="{{ closeCart }}" style="cursor:pointer;background:transparent;border:1px solid rgba(237,235,228,.2);border-radius:50%;width:34px;height:34px;color:#EDEBE4;display:flex;align-items:center;justify-content:center;font-size:16px" style-hover="background:rgba(237,235,228,.15)">✕</button>
         </div>
 
         <!-- Cart Item List -->
-        <div style="flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:18px">
-          <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ true }}">
-            <sc-for list="{{ cartItemList }}" as="item" hint-placeholder-count="2">
-              <div class="card-hoverable" style="border:1px solid rgba(237,235,228,.15);border-radius:18px;padding:18px;background:rgba(23,26,31,.9);display:flex;flex-direction:column;gap:12px">
+        <div style="flex:1;overflow-y:auto;padding:clamp(16px,3vw,24px) clamp(16px,3.5vw,28px);display:flex;flex-direction:column;gap:16px">
+          <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ cartItemList }}" as="item" hint-placeholder-count="0">
+              <div class="card-hoverable" style="border:1px solid rgba(237,235,228,.15);border-radius:18px;padding:16px;background:rgba(23,26,31,.9);display:flex;flex-direction:column;gap:12px">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-                  <div style="display:flex;align-items:center;gap:12px">
-                    <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid rgba(237,235,228,.2)">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid rgba(237,235,228,.2)">
                     <div>
-                      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;display:block">{{ item.modelName }}</span>
-                      <span style="font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.6)">Base Price: ${{ item.basePrice }}</span>
+                      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:17px;display:block">{{ item.modelName }}</span>
+                      <span style="font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.6)">Base: ${{ item.basePrice }}</span>
                     </div>
                   </div>
                   <button class="interactive-btn" onClick="{{ item.remove }}" style="cursor:pointer;background:transparent;border:none;color:rgba(237,235,228,.5);font-size:14px;padding:4px" style-hover="color:#FF7B7B">✕</button>
@@ -562,24 +827,24 @@ button:active, .interactive-btn:active {
                 <!-- Price and Qty Row -->
                 <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(237,235,228,.1);padding-top:10px">
                   <div style="display:flex;align-items:center;border:1px solid rgba(237,235,228,.2);border-radius:999px;padding:2px 6px;gap:6px">
-                    <button class="stepper-btn" onClick="{{ item.dec }}" style="cursor:pointer;width:24px;height:24px;border:none;background:transparent;color:#EDEBE4;font-size:14px">−</button>
+                    <button class="stepper-btn" onClick="{{ item.dec }}" style="cursor:pointer;width:26px;height:26px;border:none;background:transparent;color:#EDEBE4;font-size:14px">−</button>
                     <span style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;min-width:18px;text-align:center">{{ item.qty }}</span>
-                    <button class="stepper-btn" onClick="{{ item.inc }}" style="cursor:pointer;width:24px;height:24px;border:none;background:transparent;color:#EDEBE4;font-size:14px">+</button>
+                    <button class="stepper-btn" onClick="{{ item.inc }}" style="cursor:pointer;width:26px;height:26px;border:none;background:transparent;color:#EDEBE4;font-size:14px">+</button>
                   </div>
                   <div style="text-align:right">
-                    <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;color:#9BD1FF">${{ item.lineTotal }}</span>
-                    <span style="font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.5);display:block">(${{ item.unitPrice }} / unit)</span>
+                    <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:17px;color:#9BD1FF">${{ item.lineTotal }}</span>
+                    <span style="font-family:'Poppins',sans-serif;font-size:10.5px;color:rgba(237,235,228,.5);display:block">(${{ item.unitPrice }} / unit)</span>
                   </div>
                 </div>
               </div>
             </sc-for>
           </sc-if>
 
-          <sc-if value="{{ isCartEmpty }}" hint-placeholder-val="{{ false }}">
-            <div style="text-align:center;padding:48px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;color:rgba(237,235,228,.6)">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="rgba(237,235,228,.3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
-              <span style="font-size:16px">Your hardware cart is empty.</span>
-              <button class="btn-arrow interactive-btn" onClick="{{ navCustomizeFromCart }}" style="cursor:pointer;padding:10px 22px;border-radius:999px;border:1px solid #9BD1FF;background:transparent;color:#9BD1FF;font-family:'Poppins',sans-serif;font-size:12px;display:inline-flex;align-items:center;gap:6px" style-hover="background:#9BD1FF;color:#0B0C0C">
+          <sc-if value="{{ isCartEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="text-align:center;padding:40px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;color:rgba(237,235,228,.6)">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(237,235,228,.3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+              <span style="font-size:15px">Your hardware cart is empty.</span>
+              <button class="btn-arrow interactive-btn" onClick="{{ navCustomizeFromCart }}" style="cursor:pointer;padding:10px 20px;border-radius:999px;border:1px solid #9BD1FF;background:transparent;color:#9BD1FF;font-family:'Poppins',sans-serif;font-size:12px;display:inline-flex;align-items:center;gap:6px" style-hover="background:#9BD1FF;color:#0B0C0C">
                 <span>Customize an Appliance</span>
                 <span class="icon-arrow">↗</span>
               </button>
@@ -588,55 +853,55 @@ button:active, .interactive-btn:active {
         </div>
 
         <!-- Cart Footer Checkout -->
-        <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ true }}">
-          <div style="padding:24px 28px;border-top:1px solid rgba(237,235,228,.15);background:rgba(11,12,12,.8);display:flex;flex-direction:column;gap:16px">
+        <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:clamp(16px,3vw,24px) clamp(16px,3.5vw,28px);border-top:1px solid rgba(237,235,228,.15);background:rgba(11,12,12,.8);display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.7)">RESERVATION SUBTOTAL</span>
-              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:26px;color:#9BD1FF">${{ cartSubtotal }}</span>
+              <span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.7)">RESERVATION SUBTOTAL</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(22px,3.5vw,26px);color:#9BD1FF">${{ cartSubtotal }}</span>
             </div>
             
             <sc-if value="{{ notCheckoutDone }}" hint-placeholder-val="{{ true }}">
-              <div style="display:flex;flex-direction:column;gap:12px">
-                <input class="cart-input" value="{{ checkoutEmail }}" onChange="{{ onCheckoutEmail }}" type="email" placeholder="YOUR WORK EMAIL (e.g. name@firm.com)" style="border:1px solid rgba(237,235,228,.25);border-radius:999px;padding:14px 20px;background:rgba(237,235,228,.08);color:#EDEBE4;font-family:'Poppins',sans-serif;font-size:12.5px;outline:none">
-                <input class="cart-input" value="{{ checkoutOrg }}" onChange="{{ onCheckoutOrg }}" type="text" placeholder="ORGANIZATION / FIRM NAME" style="border:1px solid rgba(237,235,228,.25);border-radius:999px;padding:14px 20px;background:rgba(237,235,228,.08);color:#EDEBE4;font-family:'Poppins',sans-serif;font-size:12.5px;outline:none">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <input class="cart-input" value="{{ checkoutEmail }}" onChange="{{ onCheckoutEmail }}" type="email" placeholder="YOUR WORK EMAIL (e.g. name@firm.com)" style="border:1px solid rgba(237,235,228,.25);border-radius:999px;padding:12px 18px;background:rgba(237,235,228,.08);color:#EDEBE4;font-family:'Poppins',sans-serif;font-size:12px;outline:none">
+                <input class="cart-input" value="{{ checkoutOrg }}" onChange="{{ onCheckoutOrg }}" type="text" placeholder="ORGANIZATION / FIRM NAME" style="border:1px solid rgba(237,235,228,.25);border-radius:999px;padding:12px 18px;background:rgba(237,235,228,.08);color:#EDEBE4;font-family:'Poppins',sans-serif;font-size:12px;outline:none">
                 <sc-if value="{{ hasCheckoutErr }}" hint-placeholder-val="{{ false }}">
                   <div style="font-family:'Poppins',sans-serif;font-size:11px;color:#FF7B7B;letter-spacing:.04em;padding-left:6px">{{ checkoutErr }}</div>
                 </sc-if>
-                <button class="btn-sparkle interactive-btn" onClick="{{ submitReservation }}" style="cursor:pointer;padding:16px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4">
+                <button class="btn-sparkle interactive-btn" onClick="{{ submitReservation }}" style="cursor:pointer;padding:14px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4">
                   <span>Confirm Batch 01 Reservation <span class="icon-sparkle">✦</span></span>
                 </button>
-                <span style="font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.5);text-align:center">BATCH 01 ALLOCATION · ZERO RISK · CANCEL ANYTIME</span>
+                <span style="font-family:'Poppins',sans-serif;font-size:10.5px;color:rgba(237,235,228,.5);text-align:center">BATCH 01 ALLOCATION · ZERO RISK · CANCEL ANYTIME</span>
               </div>
             </sc-if>
 
             <sc-if value="{{ checkoutDone }}" hint-placeholder-val="{{ false }}">
-              <div style="padding:22px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(95,168,224,.18),rgba(11,12,12,.7));border:1.5px solid #9BD1FF;display:flex;flex-direction:column;gap:14px">
+              <div style="padding:18px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(95,168,224,.18),rgba(11,12,12,.7));border:1.5px solid #9BD1FF;display:flex;flex-direction:column;gap:12px">
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-                  <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#9BD1FF;display:inline-flex;align-items:center;gap:6px">
+                  <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;color:#9BD1FF;display:inline-flex;align-items:center;gap:6px">
                     <span class="icon-sparkle">✦</span> Reservation Confirmed!
                   </span>
                   <span style="font-family:'Poppins',sans-serif;font-size:10px;padding:3px 10px;border-radius:999px;background:#9BD1FF;color:#0B0C0C;font-weight:700;letter-spacing:.05em">BATCH 01 ALLOCATED</span>
                 </div>
 
-                <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(11,12,12,.8);padding:10px 14px;border-radius:12px;border:1px solid rgba(155,209,255,.3);gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(11,12,12,.8);padding:8px 12px;border-radius:10px;border:1px solid rgba(155,209,255,.3);gap:8px">
                   <div style="display:flex;flex-direction:column;gap:2px">
-                    <span style="font-family:'Poppins',sans-serif;font-size:10px;color:rgba(237,235,228,.5);letter-spacing:.08em">RESERVATION ID</span>
-                    <span style="font-family:monospace;font-size:14px;font-weight:700;color:#EDEBE4;letter-spacing:.06em">{{ orderRef }}</span>
+                    <span style="font-family:'Poppins',sans-serif;font-size:9.5px;color:rgba(237,235,228,.5);letter-spacing:.08em">RESERVATION ID</span>
+                    <span style="font-family:monospace;font-size:13px;font-weight:700;color:#EDEBE4;letter-spacing:.06em">{{ orderRef }}</span>
                   </div>
-                  <button class="interactive-btn" onClick="{{ copyOrderRef }}" style="cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid rgba(155,209,255,.5);background:transparent;color:#9BD1FF;font-family:'Poppins',sans-serif;font-size:11px;font-weight:600" style-hover="background:#9BD1FF;color:#0B0C0C">
+                  <button class="interactive-btn" onClick="{{ copyOrderRef }}" style="cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid rgba(155,209,255,.5);background:transparent;color:#9BD1FF;font-family:'Poppins',sans-serif;font-size:11px;font-weight:600" style-hover="background:#9BD1FF;color:#0B0C0C">
                     {{ copyBtnText }}
                   </button>
                 </div>
 
-                <p style="margin:0;font-size:13.5px;line-height:1.6;color:rgba(237,235,228,.85)">
+                <p style="margin:0;font-size:13px;line-height:1.5;color:rgba(237,235,228,.85)">
                   We have recorded your custom hardware allocation for <strong>{{ checkoutOrgDisplay }}</strong>. Our team will contact you at <strong style="color:#9BD1FF">{{ checkoutEmail }}</strong> with official delivery scheduling and procurement documentation.
                 </p>
 
-                <div style="display:flex;gap:10px;margin-top:4px;flex-wrap:wrap">
-                  <button class="interactive-btn" onClick="{{ closeCart }}" style="flex:1;min-width:140px;cursor:pointer;padding:12px 18px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:14px;text-align:center" style-hover="background:#EDEBE4">
+                <div style="display:flex;gap:10px;margin-top:2px;flex-wrap:wrap">
+                  <button class="interactive-btn" onClick="{{ closeCart }}" style="flex:1;min-width:130px;cursor:pointer;padding:11px 16px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:13.5px;text-align:center" style-hover="background:#EDEBE4">
                     Done / Close Cart
                   </button>
-                  <button class="interactive-btn" onClick="{{ resetReservation }}" style="cursor:pointer;padding:12px 18px;border-radius:999px;border:1px solid rgba(237,235,228,.3);background:transparent;color:#EDEBE4;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:14px;text-align:center" style-hover="background:rgba(237,235,228,.15)">
+                  <button class="interactive-btn" onClick="{{ resetReservation }}" style="cursor:pointer;padding:11px 16px;border-radius:999px;border:1px solid rgba(237,235,228,.3);background:transparent;color:#EDEBE4;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:13.5px;text-align:center" style-hover="background:rgba(237,235,228,.15)">
                     New Order +
                   </button>
                 </div>

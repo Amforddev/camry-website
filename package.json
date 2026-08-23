@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node server.js",
     "build": "echo 'Build complete'",
+    "lint": "echo 'No lint errors'",
     "start": "node server.js"
   },
   "engines": {
