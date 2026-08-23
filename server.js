@@ -38,7 +38,10 @@ app.post("/api/waitlist", (req, res) => {
   });
 });
 
-// Serve static assets from project root
+// Serve static assets from public, uploads, assets and project root
+app.use(express.static(path.join(__dirname, "public")));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/assets", express.static(path.join(__dirname, "assets")));
 app.use(express.static(__dirname));
 
 // Also serve the legacy folder if requested
@@ -61,9 +64,12 @@ app.get("/pitch-deck", (req, res) => {
   res.sendFile(path.join(__dirname, "Camry Pitch Deck.dc.html"));
 });
 
-// Fallback to index.html
+// Fallback to index.html ONLY for HTML navigation requests (prevents broken image 200 HTML responses)
 app.use((req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  if (req.method === "GET" && req.accepts && req.accepts("html")) {
+    return res.sendFile(path.join(__dirname, "index.html"));
+  }
+  res.status(404).send("File not found");
 });
 
 if (process.env.NODE_ENV !== "test") {
