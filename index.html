@@ -9,145 +9,455 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Familjen+Grotesk:wght@400;500;600&amp;family=Martian+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<style>html,body{margin:0;padding:0;background:#D8D7D2}a{color:#0B0C0C}a:hover{color:#5A6570}input::placeholder{color:rgba(11,12,12,.4)}</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Familjen+Grotesk:wght@400;500;600&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #D8D7D2;
+  scroll-behavior: smooth;
+}
+a {
+  color: #0B0C0C;
+  transition: all 0.22s ease;
+}
+a:hover {
+  color: #5FA8E0;
+}
+
+/* Fix Input Placeholders & Legibility */
+input::placeholder, textarea::placeholder {
+  color: rgba(237, 235, 228, 0.65) !important;
+  font-family: 'Poppins', sans-serif !important;
+  letter-spacing: 0.05em;
+  opacity: 1 !important;
+}
+input::-webkit-input-placeholder {
+  color: rgba(237, 235, 228, 0.65) !important;
+  font-family: 'Poppins', sans-serif !important;
+  opacity: 1 !important;
+}
+input:-ms-input-placeholder {
+  color: rgba(237, 235, 228, 0.65) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+.light-input::placeholder {
+  color: rgba(11, 12, 12, 0.45) !important;
+}
+
+/* Animations & Keyframes */
+@keyframes spin-gear {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes float-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes arrow-nudge {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -3px); }
+}
+
+@keyframes cart-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-6deg); }
+  75% { transform: translateY(-1px) rotate(6deg); }
+}
+
+@keyframes pulse-sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.3) rotate(12deg); opacity: 1; filter: drop-shadow(0 0 5px rgba(155,209,255,0.8)); }
+}
+
+@keyframes pulse-cyan-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.75; }
+}
+
+@keyframes badge-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(155,209,255,0); }
+  50% { box-shadow: 0 0 10px 2px rgba(155,209,255,0.4); }
+}
+
+@keyframes shimmer-sweep {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Universal Button Animation Dynamics */
+button, .interactive-btn {
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, box-shadow;
+}
+
+button:hover, .interactive-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+button:active, .interactive-btn:active {
+  transform: scale(0.96) translateY(0) !important;
+}
+
+/* Animated Icon Elements inside Buttons */
+.btn-gear:hover .icon-gear {
+  display: inline-block;
+  animation: spin-gear 1s infinite linear;
+}
+
+.btn-cart:hover svg {
+  animation: cart-bounce 0.55s ease infinite;
+}
+
+.btn-arrow:hover .icon-arrow {
+  display: inline-block;
+  animation: arrow-nudge 0.6s ease infinite;
+}
+
+.btn-sparkle:hover .icon-sparkle {
+  display: inline-block;
+  animation: pulse-sparkle 0.7s ease infinite;
+}
+
+.icon-sparkle {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.icon-gear {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.icon-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.pulse-dot {
+  transform-origin: 9px 70px;
+  animation: pulse-cyan-dot 2.2s infinite ease-in-out;
+}
+
+/* Input Focus Glow & Styling */
+.cart-input {
+  transition: all 0.2s ease !important;
+}
+
+.cart-input:focus {
+  border-color: #9BD1FF !important;
+  background: rgba(237, 235, 228, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(155, 209, 255, 0.28) !important;
+}
+
+.card-hoverable {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.card-hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+}
+
+.nav-pill {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.nav-pill:hover {
+  transform: translateY(-1.5px);
+  border-color: #0B0C0C !important;
+}
+
+.stepper-btn {
+  transition: all 0.18s ease !important;
+}
+.stepper-btn:hover {
+  transform: scale(1.15);
+  background: rgba(237,235,228,0.2) !important;
+}
+.stepper-btn:active {
+  transform: scale(0.9);
+}
+</style>
 </helmet>
-<div style="box-sizing:border-box;min-height:100vh;background:#D8D7D2;padding:clamp(12px,3vw,40px);font-family:'Familjen Grotesk',sans-serif;color:#0B0C0C;display:flex;flex-direction:column;gap:clamp(14px,2vw,28px)">
+<div style="box-sizing:border-box;min-height:100vh;background:#D8D7D2;padding:clamp(12px,3vw,40px);font-family:'Familjen Grotesk',sans-serif;color:#0B0C0C;display:flex;flex-direction:column;gap:clamp(14px,2vw,28px);position:relative">
 
+  <!-- HOME / HERO SECTION EXACT FROM https://camry.ajianlabs.com/ -->
   <div data-screen-label="Home" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(20px,3vw,36px) clamp(18px,3vw,44px) clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:24px;min-height:calc(100dvh - 80px)">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;min-width:0">
-      <div style="display:flex;align-items:center;gap:12px;margin-right:12px">
-        <svg viewBox="0 0 104 104" width="30" height="30"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">camry</span>
+    <!-- Header Nav -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;min-width:0">
+        <div style="display:flex;align-items:center;gap:12px;margin-right:12px;cursor:pointer" onClick="{{ navHome }}">
+          <svg viewBox="0 0 104 104" width="30" height="30"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0" class="pulse-dot"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">camry</span>
+        </div>
+        <nav style="display:flex;flex-wrap:wrap;gap:8px;font-size:clamp(13px,1.6vw,15px);min-width:0">
+          <span class="nav-pill" onClick="{{ navHome }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid #0B0C0C;border-radius:999px;cursor:pointer;background:#0B0C0C;color:#F1F0EB">Home</span>
+          <span class="nav-pill" onClick="{{ navProduct }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Product</span>
+          <span class="nav-pill" onClick="{{ navCustomize }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Customize</span>
+          <span class="nav-pill" onClick="{{ navSectors }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Sectors</span>
+          <span class="nav-pill" onClick="{{ navFaq }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">FAQ</span>
+        </nav>
       </div>
-      <nav style="display:flex;flex-wrap:wrap;gap:8px;font-size:clamp(13px,1.6vw,15px);min-width:0">
-        <span onClick="{{ navHome }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid #0B0C0C;border-radius:999px;cursor:pointer;background:#0B0C0C;color:#F1F0EB">Home</span>
-        <span onClick="{{ navProduct }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Product</span>
-        <span onClick="{{ navSectors }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">Sectors</span>
-        <span onClick="{{ navFaq }}" style="padding:10px clamp(14px,2vw,22px);border:1px solid rgba(11,12,12,.35);border-radius:999px;cursor:pointer" style-hover="border-color:#0B0C0C">FAQ</span>
-      </nav>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px">
-      <span style="padding:10px 16px;border:1px solid rgba(11,12,12,.35);border-radius:999px;font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.06em">EN</span>
-      <span onClick="{{ navContact }}" style="cursor:pointer;white-space:nowrap;padding:11px clamp(16px,2vw,24px);border:1px solid #0B0C0C;border-radius:999px;font-size:15px;background:transparent" style-hover="background:#0B0C0C;color:#F1F0EB">Contact Us</span>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <!-- Cart Trigger Button -->
+        <button class="btn-cart interactive-btn" onClick="{{ toggleCart }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid #0B0C0C;border-radius:999px;background:transparent;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.04em;color:#0B0C0C" style-hover="background:#0B0C0C;color:#F1F0EB">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+          <span>Cart</span>
+          <span style="display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#0B0C0C;color:#F1F0EB;font-size:10px;font-weight:700">{{ cartBadgeText }}</span>
+        </button>
+        <span style="padding:10px 16px;border:1px solid rgba(11,12,12,.35);border-radius:999px;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.06em">EN</span>
+        <span class="interactive-btn" onClick="{{ navContact }}" style="cursor:pointer;white-space:nowrap;padding:11px clamp(16px,2vw,24px);border:1px solid #0B0C0C;border-radius:999px;font-size:15px;background:transparent" style-hover="background:#0B0C0C;color:#F1F0EB">Contact Us</span>
       </div>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;gap:40px clamp(24px,3.5vw,56px);flex:1"><div style="flex:1.15 1 440px;display:flex;flex-direction:column;gap:clamp(24px,3vw,34px);min-width:0;padding-top:12px">
-      <div style="display:flex;flex-direction:column;gap:26px">
-        <div data-reveal="0" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
-          <span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">01</span>
-          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Sovereign&nbsp;</span>
-          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:170px;line-height:1.5">CUT AI SPEND TO A ONE-TIME PURCHASE</span>
-        </div>
-        <div data-reveal="90" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
-          <span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">02</span>
-          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">AI</span>
-          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">RUN 120B-CLASS MODELS ON YOUR OWN HARDWARE</span>
-        </div>
-        <div data-reveal="180" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
-          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,54px);color:#8A8880;line-height:1">✳</span>
-          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.8vw,78px);line-height:.95;letter-spacing:-0.02em;white-space:nowrap">Camry One</span>
-          <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:150px;line-height:1.5">BATCH 01 · <i>SHIPS</i> 2027</span>
-        </div>
-        <div data-reveal="270" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
-          <span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">03</span>
-          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Appliance</span>
-        </div>
-      </div>
-      <div style="height:1px;background:linear-gradient(90deg,#0B0C0C,rgba(11,12,12,0));max-width:440px"></div>
-      <div data-reveal="120" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
-        <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One dark render" style="width:150px;height:66px;object-fit:cover;border-radius:999px">
-        <p style="margin:0;max-width:340px;font-size:14.5px;line-height:1.5;color:rgba(11,12,12,.85);text-align:justify">Enterprise AI today means paying per seat, per month, in dollars, forever. Camry One is a plug-in appliance that runs large AI models on your own hardware: buy it once, your whole team uses it, and you install ready-made agents for your sector, legal, medical, government and more, from the Camry marketplace.</p>
-      </div>
-      <div data-reveal="200" style="display:flex;flex-direction:column;gap:12px">
-        <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-            <div style="display:flex;align-items:center;border:1.5px solid #0B0C0C;border-radius:999px;padding:6px 6px 6px 26px;gap:8px;flex:1;min-width:260px;max-width:420px;background:#F1F0EB">
-              <input value="{{ email }}" onChange="{{ onEmail }}" onKeyDown="{{ onKey }}" ref="{{ inputRef }}" type="email" placeholder="WORK EMAIL" style="flex:1;border:none;outline:none;background:transparent;font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.05em;color:#0B0C0C;min-width:0">
-              <span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(11,12,12,.4)">/ / / ↗</span>
-            </div>
-            <button onClick="{{ join }}" style="background:#0B0C0C;color:#F1F0EB;border:none;border-radius:999px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:16px;padding:16px 34px;cursor:pointer;white-space:nowrap" style-hover="background:#5FA8E0;color:#0B0C0C">Join Waitlist</button>
+    <!-- Hero Content matching https://camry.ajianlabs.com/ -->
+    <div style="display:flex;flex-wrap:wrap;gap:40px clamp(24px,3.5vw,56px);flex:1">
+      <div style="flex:1.15 1 440px;display:flex;flex-direction:column;gap:clamp(24px,3vw,34px);min-width:0;padding-top:12px">
+        <div style="display:flex;flex-direction:column;gap:26px">
+          <div data-reveal="0" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
+            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">01</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Sovereign&nbsp;</span>
+            <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:170px;line-height:1.5">CUT AI SPEND TO A ONE-TIME PURCHASE</span>
           </div>
-        </sc-if>
-        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #0B0C0C;border-radius:999px;padding:16px 28px;max-width:480px;background:#0B0C0C;color:#F1F0EB;font-size:16px;font-weight:600">✳ You're on the list. We'll write when Camry One ships.</div>
-        </sc-if>
-        <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em;color:{{ errColor }}">{{ formNote }}</span>
-      </div>
-      <div data-reveal="260" style="margin-top:auto;display:flex;flex-direction:column;gap:4px">
-        <span style="font-size:17px">Reserve pricing today is</span>
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:32px">$3,000 <span style="font-size:17px;font-weight:400;color:rgba(11,12,12,.6)">/ per unit</span></span>
-      </div>
-    </div>
+          <div data-reveal="90" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
+            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">02</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">AI</span>
+            <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">RUN 120B-CLASS MODELS ON YOUR OWN HARDWARE</span>
+          </div>
+          <div data-reveal="180" style="display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap">
+            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.55);text-decoration:underline;text-underline-offset:4px">03</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(44px,5.4vw,88px);line-height:.95;letter-spacing:-0.02em">Appliance</span>
+            <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(11,12,12,.6);max-width:180px;line-height:1.5">CAMRY ONE · BATCH 01 · <i>SHIPS</i> 2027</span>
+          </div>
+        </div>
 
-    <div style="flex:0.85 1 min(100%,340px);display:flex;flex-direction:column;gap:18px;min-width:0">
-      <div data-reveal="100" style="position:relative;flex:1;min-height:clamp(300px,60vw,420px);display:flex">
-        <div style="position:relative;flex:1;border-radius:24px;overflow:hidden;background:#101214">
-          <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%">
+        <div style="height:1px;background:linear-gradient(90deg,#0B0C0C,rgba(11,12,12,0));max-width:440px"></div>
+
+        <div data-reveal="120" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+          <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One dark render" style="width:150px;height:66px;object-fit:cover;border-radius:999px">
+          <p style="margin:0;max-width:340px;font-size:14.5px;line-height:1.5;color:rgba(11,12,12,.85);text-align:justify">Enterprise AI today means paying per seat, per month, in dollars, forever. Camry One is a plug-in appliance that runs large AI models on your own hardware: buy it once, your whole team uses it, and you install ready-made agents for your sector, legal, medical, government and more, from the Camry marketplace.</p>
         </div>
-        <svg viewBox="0 0 160 160" width="130" height="130" style="width:clamp(92px,12vw,130px);height:auto;position:absolute;left:clamp(-58px,-5vw,-26px);top:38%;filter:drop-shadow(0 2px 8px rgba(11,12,12,.12))">
-          <circle cx="80" cy="80" r="78" fill="#F1F0EB"></circle>
-          <circle cx="80" cy="80" r="9" fill="#0B0C0C"></circle>
-          <path id="camry-circ" d="M80,22 a58,58 0 1,1 -0.01,0" fill="none"></path>
-          <text style="font-family:'Martian Mono',monospace;font-size:12.5px;letter-spacing:.18em;fill:#0B0C0C"><textPath href="#camry-circ">intelligence ✳ on-premise ✳ </textPath></text>
-        </svg>
+
+        <!-- Waitlist Form -->
+        <div data-reveal="200" style="display:flex;flex-direction:column;gap:12px">
+          <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <div style="display:flex;align-items:center;border:1.5px solid #0B0C0C;border-radius:999px;padding:6px 6px 6px 26px;gap:8px;flex:1;min-width:260px;max-width:420px;background:#F1F0EB">
+                <input class="light-input" value="{{ email }}" onChange="{{ onEmail }}" onKeyDown="{{ onKey }}" ref="{{ inputRef }}" type="email" placeholder="WORK EMAIL" style="flex:1;border:none;outline:none;background:transparent;font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.05em;color:#0B0C0C;min-width:0">
+                <span class="icon-arrow" style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(11,12,12,.5);font-weight:600">/ / / ↗</span>
+              </div>
+              <button class="interactive-btn btn-arrow" onClick="{{ join }}" style="background:#0B0C0C;color:#F1F0EB;border:none;border-radius:999px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:16px;padding:16px 34px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px" style-hover="background:#5FA8E0;color:#0B0C0C">
+                <span>Join Waitlist</span>
+                <span class="icon-arrow">→</span>
+              </button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #0B0C0C;border-radius:999px;padding:16px 28px;max-width:480px;background:#0B0C0C;color:#F1F0EB;font-size:16px;font-weight:600">
+              <span class="icon-sparkle">✳</span> You're on the list. We'll write when Camry One ships.
+            </div>
+          </sc-if>
+          <span style="font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:.08em;color:{{ errColor }}">{{ formNote }}</span>
+        </div>
+
+        <div data-reveal="260" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:17px">Reserve pricing today is</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:32px">$4,100 <span style="font-size:17px;font-weight:400;color:rgba(11,12,12,.6)">/ per unit</span></span>
+          </div>
+          <button class="btn-gear interactive-btn" onClick="{{ navCustomize }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border:1px solid #0B0C0C;border-radius:999px;background:transparent;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px" style-hover="background:#0B0C0C;color:#F1F0EB">
+            <span>Customize Specs</span>
+            <span class="icon-gear">⚙</span>
+          </button>
+        </div>
       </div>
-      <div data-reveal="200" style="display:flex;flex-direction:column;gap:14px">
-        <span style="align-self:flex-end;font-size:13.5px;color:rgba(11,12,12,.6)">ajian labs / hardware / camry-one</span>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px">Camry One</span>
-          <span style="width:36px;height:36px;border:1px solid rgba(11,12,12,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px">⌝</span>
+
+      <!-- Hero Visual Side matching https://camry.ajianlabs.com/ -->
+      <div style="flex:0.85 1 min(100%,340px);display:flex;flex-direction:column;gap:18px;min-width:0">
+        <div data-reveal="100" style="position:relative;flex:1;min-height:clamp(300px,60vw,420px);display:flex">
+          <div style="position:relative;flex:1;border-radius:24px;overflow:hidden;background:#101214">
+            <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%">
+          </div>
+          <svg viewBox="0 0 160 160" width="130" height="130" style="width:clamp(92px,12vw,130px);height:auto;position:absolute;left:clamp(-58px,-5vw,-26px);top:38%;filter:drop-shadow(0 2px 8px rgba(11,12,12,.12))">
+            <circle cx="80" cy="80" r="78" fill="#F1F0EB"></circle>
+            <circle cx="80" cy="80" r="9" fill="#0B0C0C"></circle>
+            <path id="camry-circ" d="M80,22 a58,58 0 1,1 -0.01,0" fill="none"></path>
+            <text style="font-family:'Poppins',sans-serif;font-size:12.5px;letter-spacing:.18em;fill:#0B0C0C"><textPath href="#camry-circ">intelligence ✳ on-premise ✳ </textPath></text>
+          </svg>
         </div>
-        <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.08em;color:rgba(11,12,12,.65)">PRE-ORDER · FIRST 100 UNITS · LAGOS FIRST</span>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ 120B MoE, local</span>
-          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Agent marketplace</span>
-          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ One-time cost</span>
+        <div data-reveal="200" style="display:flex;flex-direction:column;gap:14px">
+          <span style="align-self:flex-end;font-size:13.5px;color:rgba(11,12,12,.6)">ajian labs / hardware / camry-one</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px">Camry One</span>
+            <span style="width:36px;height:36px;border:1px solid rgba(11,12,12,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px">⌝</span>
+          </div>
+          <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.08em;color:rgba(11,12,12,.65)">PRE-ORDER · FIRST 100 UNITS · LAGOS FIRST</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> 120B MoE, local</span>
+            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Agent marketplace</span>
+            <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> One-time cost</span>
+          </div>
         </div>
       </div>
-    </div>
     </div>
   </div>
 
+  <!-- PRODUCT SECTION -->
   <div ref="{{ productRef }}" data-screen-label="Product" style="box-sizing:border-box;background:#0B0C0C;color:#EDEBE4;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:56px">
     <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
       <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">The appliance.</h2>
-      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">01 / PRODUCT</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">01 / PRODUCT</span>
     </div>
+    
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,56px);align-items:center">
       <img data-reveal="80" src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One appliance, port side" style="width:100%;border-radius:24px;display:block">
       <div style="display:flex;flex-direction:column">
-        <div data-reveal="0" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Model</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">120B MoE + TASK MODELS</span></div>
-        <div data-reveal="60" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Connectivity</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">LAN · FULLY OFFLINE</span></div>
-        <div data-reveal="120" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Concurrency</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">8 SEATS PER UNIT</span></div>
-        <div data-reveal="180" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Agents</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">SECTOR MARKETPLACE · LEGAL FIRST</span></div>
-        <div data-reveal="240" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px"><span style="font-size:18px">Power</span><span style="font-family:'Martian Mono',monospace;font-size:14px;color:rgba(237,235,228,.8)">RUNS ON A DESK, NOT A DATACENTER</span></div>
+        <div data-reveal="0" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Model</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">120B MoE + TASK MODELS</span></div>
+        <div data-reveal="60" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Connectivity</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">LAN · FULLY OFFLINE</span></div>
+        <div data-reveal="120" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Concurrency</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">8 SEATS PER UNIT</span></div>
+        <div data-reveal="180" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px;border-bottom:1px solid rgba(237,235,228,.2)"><span style="font-size:18px">Agents</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">SECTOR MARKETPLACE · LEGAL FIRST</span></div>
+        <div data-reveal="240" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:22px 4px"><span style="font-size:18px">Power</span><span style="font-family:'Poppins',sans-serif;font-size:14px;color:rgba(237,235,228,.8)">RUNS ON A DESK, NOT A DATACENTER</span></div>
       </div>
     </div>
+
+    <!-- Product Tier Overview Cards -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px">
-      <div data-reveal="0" style="border:1px solid rgba(237,235,228,.25);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px">
-        <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.12em;color:rgba(237,235,228,.6)">CAMRY ONE</span>
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px">$3,000</span>
+      <div class="card-hoverable" data-reveal="0" style="border:1px solid rgba(237,235,228,.25);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.12em;color:rgba(237,235,228,.6)">CAMRY ONE</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(237,235,228,.1);border:1px solid rgba(237,235,228,.2)">BASE $4,100</span>
+        </div>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px">$4,100</span>
         <span style="font-size:16px;color:rgba(237,235,228,.75);line-height:1.5">One-time hardware purchase for a whole team. Replaces per-seat AI subscriptions.</span>
+        <button class="btn-gear interactive-btn" onClick="{{ selectModelOne }}" style="margin-top:auto;cursor:pointer;padding:12px 20px;border:1px solid rgba(237,235,228,.35);border-radius:999px;background:transparent;color:#EDEBE4;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4;color:#0B0C0C">
+          <span>Configure Camry One</span>
+          <span class="icon-gear">⚙</span>
+        </button>
       </div>
-      <div data-reveal="90" style="border:1px solid rgba(237,235,228,.25);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;background:#171A1F">
-        <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.12em;color:#9BD1FF">CAMRY ONE PRO</span>
-        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px">$4,800</span>
+
+      <div class="card-hoverable" data-reveal="90" style="border:1px solid rgba(155,209,255,.35);border-radius:24px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px;background:#171A1F">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.12em;color:#9BD1FF">CAMRY ONE PRO</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(155,209,255,.15);border:1px solid rgba(155,209,255,.3);color:#9BD1FF">BASE $5,900</span>
+        </div>
+        <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px;color:#9BD1FF">$5,900</span>
         <span style="font-size:16px;color:rgba(237,235,228,.75);line-height:1.5">Higher throughput, larger context, priority support. For firms that run on documents.</span>
+        <button class="btn-gear interactive-btn" onClick="{{ selectModelPro }}" style="margin-top:auto;cursor:pointer;padding:12px 20px;border:1px solid #9BD1FF;border-radius:999px;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4;border-color:#EDEBE4">
+          <span>Configure Camry One Pro</span>
+          <span class="icon-gear">⚙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- HARDWARE CONFIGURATOR STUDIO & DYNAMIC PRICING -->
+    <div ref="{{ customizeRef }}" data-reveal="100" style="border:1px solid rgba(237,235,228,.2);border-radius:28px;padding:clamp(22px,3.5vw,44px);background:rgba(23,26,31,.8);display:flex;flex-direction:column;gap:36px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;border-bottom:1px solid rgba(237,235,228,.15);padding-bottom:24px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,3.2vw,42px);letter-spacing:-0.01em">Customize Your Appliance</h3>
+          <p style="margin:0;font-size:16px;color:rgba(237,235,228,.75);max-width:680px">Select base appliance model, scale high-bandwidth unified RAM, and choose NVMe enterprise storage. Base price includes standard memory and fast storage.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(11,12,12,.6);padding:6px;border-radius:999px;border:1px solid rgba(237,235,228,.2)">
+          <button class="interactive-btn" onClick="{{ selectModelOne }}" style="cursor:pointer;padding:8px 20px;border-radius:999px;border:none;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.05em;font-weight:600;background:{{ isModelOneBg }};color:{{ isModelOneColor }}">Camry One ($4,100)</button>
+          <button class="interactive-btn" onClick="{{ selectModelPro }}" style="cursor:pointer;padding:8px 20px;border-radius:999px;border:none;font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.05em;font-weight:600;background:{{ isModelProBg }};color:{{ isModelProColor }}">Camry One Pro ($5,900)</button>
+        </div>
+      </div>
+
+      <!-- Configurator Step 1: Memory Selection -->
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-family:'Poppins',sans-serif;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(237,235,228,.15);color:#EDEBE4">STEP 1</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px">High-Bandwidth Unified RAM</span>
+          </div>
+          <span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.6)">Required for concurrent seat count & context size</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+          <sc-for list="{{ ramOptionCards }}" as="ram" hint-placeholder-count="3">
+            <div class="opt-card" onClick="{{ ram.select }}" style="cursor:pointer;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;border:1.5px solid {{ ram.borderColor }};background:{{ ram.bgColor }}" style-hover="border-color:#9BD1FF">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:{{ ram.titleColor }}">{{ ram.size }}</span>
+                <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:2px 8px;border-radius:999px;background:{{ ram.badgeBg }};color:{{ ram.badgeColor }};border:1px solid {{ ram.badgeBorder }}">{{ ram.badgeText }}</span>
+              </div>
+              <span style="font-size:14px;color:rgba(237,235,228,.75);line-height:1.4">{{ ram.desc }}</span>
+              <span style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:{{ ram.priceColor }};margin-top:auto">{{ ram.priceLabel }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- Configurator Step 2: Storage Selection -->
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-family:'Poppins',sans-serif;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(237,235,228,.15);color:#EDEBE4">STEP 2</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px">Enterprise NVMe Storage</span>
+          </div>
+          <span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.6)">For local document repository & agent knowledge bases</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+          <sc-for list="{{ storageOptionCards }}" as="ssd" hint-placeholder-count="3">
+            <div class="opt-card" onClick="{{ ssd.select }}" style="cursor:pointer;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;border:1.5px solid {{ ssd.borderColor }};background:{{ ssd.bgColor }}" style-hover="border-color:#9BD1FF">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:{{ ssd.titleColor }}">{{ ssd.size }}</span>
+                <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:2px 8px;border-radius:999px;background:{{ ssd.badgeBg }};color:{{ ssd.badgeColor }};border:1px solid {{ ssd.badgeBorder }}">{{ ssd.badgeText }}</span>
+              </div>
+              <span style="font-size:14px;color:rgba(237,235,228,.75);line-height:1.4">{{ ssd.desc }}</span>
+              <span style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:{{ ssd.priceColor }};margin-top:auto">{{ ssd.priceLabel }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- Live Dynamic Price Calculator Summary Bar & Add To Cart -->
+      <div style="border-top:1px solid rgba(237,235,228,.15);padding-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:12px;color:rgba(237,235,228,.7)">
+            <span>BASE: ${{ currentBasePrice }}</span>
+            <span>+</span>
+            <span>RAM: ${{ currentRamDelta }}</span>
+            <span>+</span>
+            <span>STORAGE: ${{ currentStorageDelta }}</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(32px,3.8vw,48px);color:#9BD1FF">${{ currentCalculatedTotal }}</span>
+            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.6)">/ configured unit</span>
+          </div>
+          <span style="font-size:13.5px;color:rgba(237,235,228,.65)">Includes {{ currentModelName }} appliance, {{ currentRamLabel }}, and {{ currentStorageLabel }}</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <!-- Quantity Stepper -->
+          <div style="display:flex;align-items:center;border:1px solid rgba(237,235,228,.3);border-radius:999px;background:rgba(11,12,12,.5);padding:4px 8px;gap:8px">
+            <button class="stepper-btn" onClick="{{ decQty }}" style="cursor:pointer;width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:#EDEBE4;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center" style-hover="background:rgba(237,235,228,.15)">−</button>
+            <span style="font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;min-width:24px;text-align:center">{{ customQty }}</span>
+            <button class="stepper-btn" onClick="{{ incQty }}" style="cursor:pointer;width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:#EDEBE4;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center" style-hover="background:rgba(237,235,228,.15)">+</button>
+          </div>
+
+          <!-- Add To Cart Button -->
+          <button class="btn-cart interactive-btn" onClick="{{ addToCart }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:16px;white-space:nowrap" style-hover="background:#EDEBE4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+            <span>Add to Cart</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- SECTORS SECTION -->
   <div ref="{{ sectorsRef }}" data-screen-label="Sectors" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:48px">
     <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
       <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1.05;max-width:900px">Agents for your sector, from our marketplace.</h2>
-      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">02 / SECTORS</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">02 / SECTORS</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
       <sc-for list="{{ sectorCards }}" as="s" hint-placeholder-count="6">
-        <div data-reveal="{{ s.delay }}" style="border:1px solid rgba(11,12,12,.3);border-radius:24px;padding:clamp(22px,2.5vw,30px);display:flex;flex-direction:column;gap:44px" style-hover="background:#0B0C0C;color:#F1F0EB">
-          <span style="font-family:'Martian Mono',monospace;font-size:12px;letter-spacing:.1em;opacity:.6">{{ s.num }}</span>
+        <div class="sector-card card-hoverable" data-reveal="{{ s.delay }}" style="border:1px solid rgba(11,12,12,.3);border-radius:24px;padding:clamp(22px,2.5vw,30px);display:flex;flex-direction:column;gap:44px;cursor:pointer" style-hover="background:#0B0C0C;color:#F1F0EB">
+          <span style="font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.1em;opacity:.6">{{ s.num }}</span>
           <div style="display:flex;flex-direction:column;gap:8px">
             <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px">{{ s.name }}</span>
             <span style="font-size:15px;opacity:.75;line-height:1.5">{{ s.blurb }}</span>
@@ -157,67 +467,254 @@
     </div>
   </div>
 
+  <!-- FAQ SECTION -->
   <div ref="{{ faqRef }}" data-screen-label="FAQ" style="box-sizing:border-box;background:#0B0C0C;color:#EDEBE4;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:48px">
     <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
       <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Questions.</h2>
-      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">03 / FAQ</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(237,235,228,.55)">03 / FAQ</span>
     </div>
     <div style="display:flex;flex-direction:column;max-width:960px">
       <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
-        <div data-reveal="{{ f.delay }}" style="border-bottom:1px solid rgba(237,235,228,.2)">
-          <div onClick="{{ f.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 4px;cursor:pointer">
+        <div class="faq-row" data-reveal="{{ f.delay }}" style="border-bottom:1px solid rgba(237,235,228,.2);border-radius:12px">
+          <div onClick="{{ f.toggle }}" style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 8px;cursor:pointer">
             <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(18px,2.2vw,22px)">{{ f.q }}</span>
-            <span style="font-family:'Martian Mono',monospace;font-size:18px;color:#9BD1FF">{{ f.icon }}</span>
+            <span class="icon-sparkle" style="font-family:'Poppins',sans-serif;font-size:20px;color:#9BD1FF;transition:transform .2s ease">{{ f.icon }}</span>
           </div>
           <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;padding:0 4px 26px;font-size:17px;line-height:1.6;color:rgba(237,235,228,.8);max-width:760px">{{ f.a }}</p>
+            <p style="margin:0;padding:0 8px 26px;font-size:17px;line-height:1.6;color:rgba(237,235,228,.8);max-width:760px">{{ f.a }}</p>
           </sc-if>
         </div>
       </sc-for>
     </div>
   </div>
 
+  <!-- CONTACT SECTION -->
   <div ref="{{ contactRef }}" data-screen-label="Contact" style="box-sizing:border-box;background:#F1F0EB;border-radius:36px;padding:clamp(32px,5vw,72px) clamp(18px,4vw,64px);display:flex;flex-direction:column;gap:56px">
     <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
       <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,72px);letter-spacing:-0.02em;line-height:1">Talk to the founders.</h2>
-      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">04 / CONTACT</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.14em;color:rgba(11,12,12,.55)">04 / CONTACT</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
       <div data-reveal="60" style="display:flex;flex-direction:column;gap:clamp(14px,2vw,28px)">
         <p style="margin:0;font-size:19px;line-height:1.6;color:rgba(11,12,12,.85);max-width:520px">Piloting Camry in your firm, clinic, or agency? Write to us directly. We answer every email ourselves.</p>
-        <a href="mailto:founders@ajianlabs.com" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,2.8vw,42px);letter-spacing:-0.01em;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;overflow-wrap:anywhere">founders@ajianlabs.com</a>
+        <a href="mailto:business@ajianlabs.com" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,2.8vw,42px);letter-spacing:-0.01em;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;overflow-wrap:anywhere">business@ajianlabs.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Pilot programs</span>
-          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Investors</span>
-          <span style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px">✦ Marketplace partners</span>
+          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Pilot programs</span>
+          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Investors</span>
+          <span class="interactive-btn" style="border:1px solid rgba(11,12,12,.4);border-radius:999px;padding:9px 18px;font-size:14px"><span class="icon-sparkle">✦</span> Marketplace partners</span>
         </div>
       </div>
       <div data-reveal="140" style="display:flex;flex-direction:column">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Founders</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7);text-align:right">FRANCIS IGBRIKI · AMFORD DAMILOLA</span></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Company</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7)">AJIAN LABS</span></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Base</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7)">LAGOS, NIGERIA</span></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px"><span style="font-size:17px">Response</span><span style="font-family:'Martian Mono',monospace;font-size:13px;color:rgba(11,12,12,.7)">WITHIN 48 HOURS</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Founders</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7);text-align:right">FRANCIS IGBRIKI · AMFORD DAMILOLA</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Company</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7)">AJIAN LABS</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px;border-bottom:1px solid rgba(11,12,12,.2)"><span style="font-size:17px">Base</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7)">LAGOS, NIGERIA</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px 4px"><span style="font-size:17px">Response</span><span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(11,12,12,.7)">WITHIN 48 HOURS</span></div>
       </div>
     </div>
     <div data-reveal="0" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(11,12,12,.2);padding-top:32px">
       <div style="display:flex;align-items:center;gap:12px">
-        <svg viewBox="0 0 104 104" width="26" height="26"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
+        <svg viewBox="0 0 104 104" width="26" height="26"><rect x="26" y="6" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="15" r="9" fill="#0B0C0C"></circle><circle cx="9" cy="34" r="7" fill="#0B0C0C"></circle><rect x="26" y="43" width="34" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="9" cy="70" r="7" fill="#5FA8E0" class="pulse-dot"></circle><rect x="26" y="80" width="46" height="18" rx="9" fill="#0B0C0C"></rect><circle cx="88" cy="89" r="9" fill="#0B0C0C"></circle></svg>
         <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px">camry</span>
       </div>
-      <span style="font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.1em;color:rgba(11,12,12,.7)">INTELLIGENCE, ON-PREMISE.</span>
-      <span style="font-family:'Martian Mono',monospace;font-size:12px;color:rgba(11,12,12,.5)">AJIAN LABS © 2026</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.1em;color:rgba(11,12,12,.7)">INTELLIGENCE, ON-PREMISE.</span>
+      <span style="font-family:'Poppins',sans-serif;font-size:12px;color:rgba(11,12,12,.5)">AJIAN LABS © 2026</span>
     </div>
   </div>
+
+  <!-- SLIDE-OUT CART DRAWER / MODAL -->
+  <sc-if value="{{ isCartOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:999;display:flex;justify-content:flex-end;background:rgba(11,12,12,.65);backdrop-filter:blur(4px)">
+      <div onClick="{{ closeCart }}" style="position:absolute;inset:0;cursor:pointer"></div>
+      <div style="position:relative;width:100%;max-width:480px;height:100%;background:#101216;color:#EDEBE4;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,.5);box-sizing:border-box;overflow:hidden">
+        
+        <!-- Cart Header -->
+        <div style="padding:24px 28px;border-bottom:1px solid rgba(237,235,228,.15);display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BD1FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+            <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px">Hardware Cart</h3>
+            <span style="font-family:'Poppins',sans-serif;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(155,209,255,.15);color:#9BD1FF">{{ cartCount }} item(s)</span>
+          </div>
+          <button class="interactive-btn" onClick="{{ closeCart }}" style="cursor:pointer;background:transparent;border:1px solid rgba(237,235,228,.2);border-radius:50%;width:34px;height:34px;color:#EDEBE4;display:flex;align-items:center;justify-content:center;font-size:16px" style-hover="background:rgba(237,235,228,.15)">✕</button>
+        </div>
+
+        <!-- Cart Item List -->
+        <div style="flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:18px">
+          <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ cartItemList }}" as="item" hint-placeholder-count="2">
+              <div class="card-hoverable" style="border:1px solid rgba(237,235,228,.15);border-radius:18px;padding:18px;background:rgba(23,26,31,.9);display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <img src="uploads/Picture Angle Breakdown Jul 14 2026.png" alt="Camry One" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid rgba(237,235,228,.2)">
+                    <div>
+                      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;display:block">{{ item.modelName }}</span>
+                      <span style="font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.6)">Base Price: ${{ item.basePrice }}</span>
+                    </div>
+                  </div>
+                  <button class="interactive-btn" onClick="{{ item.remove }}" style="cursor:pointer;background:transparent;border:none;color:rgba(237,235,228,.5);font-size:14px;padding:4px" style-hover="color:#FF7B7B">✕</button>
+                </div>
+
+                <!-- Customization Spec Summary -->
+                <div style="display:flex;flex-direction:column;gap:4px;background:rgba(11,12,12,.5);padding:10px 12px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.8)">
+                  <div>RAM: <span style="color:#9BD1FF">{{ item.ramLabel }}</span></div>
+                  <div>STORAGE: <span style="color:#9BD1FF">{{ item.storageLabel }}</span></div>
+                </div>
+
+                <!-- Price and Qty Row -->
+                <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(237,235,228,.1);padding-top:10px">
+                  <div style="display:flex;align-items:center;border:1px solid rgba(237,235,228,.2);border-radius:999px;padding:2px 6px;gap:6px">
+                    <button class="stepper-btn" onClick="{{ item.dec }}" style="cursor:pointer;width:24px;height:24px;border:none;background:transparent;color:#EDEBE4;font-size:14px">−</button>
+                    <span style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;min-width:18px;text-align:center">{{ item.qty }}</span>
+                    <button class="stepper-btn" onClick="{{ item.inc }}" style="cursor:pointer;width:24px;height:24px;border:none;background:transparent;color:#EDEBE4;font-size:14px">+</button>
+                  </div>
+                  <div style="text-align:right">
+                    <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;color:#9BD1FF">${{ item.lineTotal }}</span>
+                    <span style="font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.5);display:block">(${{ item.unitPrice }} / unit)</span>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ isCartEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;padding:48px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;color:rgba(237,235,228,.6)">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="rgba(237,235,228,.3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+              <span style="font-size:16px">Your hardware cart is empty.</span>
+              <button class="btn-arrow interactive-btn" onClick="{{ navCustomizeFromCart }}" style="cursor:pointer;padding:10px 22px;border-radius:999px;border:1px solid #9BD1FF;background:transparent;color:#9BD1FF;font-family:'Poppins',sans-serif;font-size:12px;display:inline-flex;align-items:center;gap:6px" style-hover="background:#9BD1FF;color:#0B0C0C">
+                <span>Customize an Appliance</span>
+                <span class="icon-arrow">↗</span>
+              </button>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Cart Footer Checkout -->
+        <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:24px 28px;border-top:1px solid rgba(237,235,228,.15);background:rgba(11,12,12,.8);display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(237,235,228,.7)">RESERVATION SUBTOTAL</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:26px;color:#9BD1FF">${{ cartSubtotal }}</span>
+            </div>
+            
+            <sc-if value="{{ notCheckoutDone }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <input class="cart-input" value="{{ checkoutEmail }}" onChange="{{ onCheckoutEmail }}" type="email" placeholder="YOUR WORK EMAIL (e.g. name@firm.com)" style="border:1px solid rgba(237,235,228,.25);border-radius:999px;padding:14px 20px;background:rgba(237,235,228,.08);color:#EDEBE4;font-family:'Poppins',sans-serif;font-size:12.5px;outline:none">
+                <input class="cart-input" value="{{ checkoutOrg }}" onChange="{{ onCheckoutOrg }}" type="text" placeholder="ORGANIZATION / FIRM NAME" style="border:1px solid rgba(237,235,228,.25);border-radius:999px;padding:14px 20px;background:rgba(237,235,228,.08);color:#EDEBE4;font-family:'Poppins',sans-serif;font-size:12.5px;outline:none">
+                <sc-if value="{{ hasCheckoutErr }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-family:'Poppins',sans-serif;font-size:11px;color:#FF7B7B;letter-spacing:.04em;padding-left:6px">{{ checkoutErr }}</div>
+                </sc-if>
+                <button class="btn-sparkle interactive-btn" onClick="{{ submitReservation }}" style="cursor:pointer;padding:16px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#EDEBE4">
+                  <span>Confirm Batch 01 Reservation <span class="icon-sparkle">✦</span></span>
+                </button>
+                <span style="font-family:'Poppins',sans-serif;font-size:11px;color:rgba(237,235,228,.5);text-align:center">BATCH 01 ALLOCATION · ZERO RISK · CANCEL ANYTIME</span>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ checkoutDone }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:22px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(95,168,224,.18),rgba(11,12,12,.7));border:1.5px solid #9BD1FF;display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                  <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:#9BD1FF;display:inline-flex;align-items:center;gap:6px">
+                    <span class="icon-sparkle">✦</span> Reservation Confirmed!
+                  </span>
+                  <span style="font-family:'Poppins',sans-serif;font-size:10px;padding:3px 10px;border-radius:999px;background:#9BD1FF;color:#0B0C0C;font-weight:700;letter-spacing:.05em">BATCH 01 ALLOCATED</span>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(11,12,12,.8);padding:10px 14px;border-radius:12px;border:1px solid rgba(155,209,255,.3);gap:8px">
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-family:'Poppins',sans-serif;font-size:10px;color:rgba(237,235,228,.5);letter-spacing:.08em">RESERVATION ID</span>
+                    <span style="font-family:monospace;font-size:14px;font-weight:700;color:#EDEBE4;letter-spacing:.06em">{{ orderRef }}</span>
+                  </div>
+                  <button class="interactive-btn" onClick="{{ copyOrderRef }}" style="cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid rgba(155,209,255,.5);background:transparent;color:#9BD1FF;font-family:'Poppins',sans-serif;font-size:11px;font-weight:600" style-hover="background:#9BD1FF;color:#0B0C0C">
+                    {{ copyBtnText }}
+                  </button>
+                </div>
+
+                <p style="margin:0;font-size:13.5px;line-height:1.6;color:rgba(237,235,228,.85)">
+                  We have recorded your custom hardware allocation for <strong>{{ checkoutOrgDisplay }}</strong>. Our team will contact you at <strong style="color:#9BD1FF">{{ checkoutEmail }}</strong> with official delivery scheduling and procurement documentation.
+                </p>
+
+                <div style="display:flex;gap:10px;margin-top:4px;flex-wrap:wrap">
+                  <button class="interactive-btn" onClick="{{ closeCart }}" style="flex:1;min-width:140px;cursor:pointer;padding:12px 18px;border-radius:999px;border:none;background:#9BD1FF;color:#0B0C0C;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:14px;text-align:center" style-hover="background:#EDEBE4">
+                    Done / Close Cart
+                  </button>
+                  <button class="interactive-btn" onClick="{{ resetReservation }}" style="cursor:pointer;padding:12px 18px;border-radius:999px;border:1px solid rgba(237,235,228,.3);background:transparent;color:#EDEBE4;font-family:'Familjen Grotesk',sans-serif;font-weight:600;font-size:14px;text-align:center" style-hover="background:rgba(237,235,228,.15)">
+                    New Order +
+                  </button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
 </div>
 </x-dc>
+
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:1000},&quot;smoothScroll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;reveals&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
 class Component extends DCLogic {
-  state = { email: "", done: false, err: "", openFaq: 0 };
+  state = {
+    email: "",
+    done: false,
+    err: "",
+    openFaq: 0,
+    // Customizer State
+    selectedModel: "one", // "one" | "pro"
+    selectedRamIdx: 0,
+    selectedStorageIdx: 0,
+    customQty: 1,
+    // Cart State
+    cart: [],
+    isCartOpen: false,
+    checkoutEmail: "",
+    checkoutOrg: "",
+    checkoutErr: "",
+    checkoutDone: false,
+    orderRef: "",
+    copiedRef: false,
+  };
+
   inputRef = React.createRef();
   productRef = React.createRef();
+  customizeRef = React.createRef();
   sectorsRef = React.createRef();
   faqRef = React.createRef();
   contactRef = React.createRef();
+
+  // Model Specs & Customization Matrix
+  MODELS = {
+    one: {
+      id: "one",
+      name: "Camry One",
+      basePrice: 4100,
+      ramOptions: [
+        { size: "256 GB", label: "256 GB Unified High-Bandwidth RAM", delta: 0, desc: "Standard 8-seat team allocation (Included)", tag: "Included in Base" },
+        { size: "384 GB", label: "384 GB Unified High-Bandwidth RAM", delta: 650, desc: "Extended 64K token context for large law & medical files", tag: "+$650" },
+        { size: "512 GB", label: "512 GB Unified High-Bandwidth RAM", delta: 1200, desc: "Maximum resident specialist models & 128K context", tag: "+$1,200" }
+      ],
+      storageOptions: [
+        { size: "2 TB NVMe", label: "2 TB PCIe 4.0 NVMe SSD", delta: 0, desc: "High-speed local vector database & OS cache (Included)", tag: "Included in Base" },
+        { size: "4 TB NVMe", label: "4 TB High-Endurance NVMe SSD", delta: 300, desc: "Double document capacity for active caseloads", tag: "+$300" },
+        { size: "8 TB NVMe", label: "8 TB Enterprise NVMe SSD", delta: 750, desc: "Massive institutional knowledge repository", tag: "+$750" }
+      ]
+    },
+    pro: {
+      id: "pro",
+      name: "Camry One Pro",
+      basePrice: 5900,
+      ramOptions: [
+        { size: "512 GB", label: "512 GB Unified High-Bandwidth RAM", delta: 0, desc: "20+ concurrent enterprise seats allocation (Included)", tag: "Included in Base" },
+        { size: "768 GB", label: "768 GB Unified High-Bandwidth RAM", delta: 900, desc: "High-throughput parallel inference across large departments", tag: "+$900" },
+        { size: "1 TB", label: "1 TB Unified High-Bandwidth RAM", delta: 1800, desc: "Ultra low-latency batch processing & multiple concurrent MoE agents", tag: "+$1,800" }
+      ],
+      storageOptions: [
+        { size: "4 TB NVMe", label: "4 TB PCIe 5.0 High-Endurance SSD", delta: 0, desc: "High-throughput NVMe RAID cache (Included)", tag: "Included in Base" },
+        { size: "8 TB NVMe", label: "8 TB Enterprise U.2 SSD Array", delta: 600, desc: "High-capacity vector indices & historical corpora", tag: "+$600" },
+        { size: "16 TB NVMe", label: "16 TB Dual U.2 Enterprise Array", delta: 1400, desc: "Petabyte-scale document archive indexing", tag: "+$1,400" }
+      ]
+    }
+  };
+
   renderVals() {
     const sectorData = [
       ["Legal", "Contract review, drafting, and research agents tuned for law firms. Lagos beachhead."],
@@ -231,10 +728,152 @@ class Component extends DCLogic {
       ["When does Camry One ship?", "Batch 01 ships in 2027. Waitlist members get first allocation, Lagos first, then wider Nigeria and Kenya."],
       ["What models does it run?", "A 120B-parameter mixture-of-experts model plus smaller task models, all running locally on the appliance. Updates arrive by secure media, not the internet."],
       ["What agents are available?", "The Camry marketplace ships agents per sector: legal drafting and review first, then medical records, government workflows, and operations copilots. Install the ones that fit your team."],
-      ["What does it cost?", "Camry One is $3,000 and Camry One Pro is $4,800, one-time. Compare that to $21K–216K in API spend over three years. An optional platform subscription adds managed updates and support."],
-      ["Who is behind Camry?", "Ajian Labs, founded by Francis Igbriki and Amford Damilola. Write to founders@ajianlabs.com."],
+      ["What does it cost?", "Camry One is $4,100 and Camry One Pro is $5,900, one-time. Compare that to $21K–216K in API spend over three years. An optional platform subscription adds managed updates and support."],
+      ["Who is behind Camry?", "Ajian Labs, founded by Francis Igbriki and Amford Damilola. Write to business@ajianlabs.com."],
     ];
+
+    const currentModel = this.MODELS[this.state.selectedModel] || this.MODELS.one;
+    const currentRam = currentModel.ramOptions[this.state.selectedRamIdx] || currentModel.ramOptions[0];
+    const currentStorage = currentModel.storageOptions[this.state.selectedStorageIdx] || currentModel.storageOptions[0];
+    const unitTotal = currentModel.basePrice + currentRam.delta + currentStorage.delta;
+
+    // Cart calculations
+    const cartCount = this.state.cart.reduce((sum, item) => sum + item.qty, 0);
+    const cartSubtotal = this.state.cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+
     return {
+      // Navigation
+      navHome: () => this.scrollToY(0),
+      navProduct: () => this.scrollToRef(this.productRef),
+      navCustomize: () => this.scrollToRef(this.customizeRef),
+      navSectors: () => this.scrollToRef(this.sectorsRef),
+      navFaq: () => this.scrollToRef(this.faqRef),
+      navContact: () => this.scrollToRef(this.contactRef),
+      productRef: this.productRef,
+      customizeRef: this.customizeRef,
+      sectorsRef: this.sectorsRef,
+      faqRef: this.faqRef,
+      contactRef: this.contactRef,
+
+      // Waitlist Form
+      email: this.state.email,
+      done: this.state.done,
+      notDone: !this.state.done,
+      formNote: this.state.err || (this.state.done ? "CONFIRMED · BATCH 01 · 2027" : "NO SPAM. ONE EMAIL WHEN YOUR BATCH OPENS."),
+      errColor: this.state.err ? "#B33A3A" : "rgba(11,12,12,.5)",
+      inputRef: this.inputRef,
+      onEmail: (e) => this.setState({ email: e.target.value, err: "" }),
+      onKey: (e) => { if (e.key === "Enter") this.join(); },
+      join: () => this.join(),
+
+      // Customizer Model Tab Controls
+      isModelOneBg: this.state.selectedModel === "one" ? "#9BD1FF" : "transparent",
+      isModelOneColor: this.state.selectedModel === "one" ? "#0B0C0C" : "rgba(237,235,228,.7)",
+      isModelProBg: this.state.selectedModel === "pro" ? "#9BD1FF" : "transparent",
+      isModelProColor: this.state.selectedModel === "pro" ? "#0B0C0C" : "rgba(237,235,228,.7)",
+      selectModelOne: () => {
+        this.setState({ selectedModel: "one", selectedRamIdx: 0, selectedStorageIdx: 0 });
+        this.scrollToRef(this.customizeRef);
+      },
+      selectModelPro: () => {
+        this.setState({ selectedModel: "pro", selectedRamIdx: 0, selectedStorageIdx: 0 });
+        this.scrollToRef(this.customizeRef);
+      },
+
+      // Customizer Data & Options
+      currentModelName: currentModel.name,
+      currentBasePrice: currentModel.basePrice.toLocaleString(),
+      currentRamDelta: currentRam.delta.toLocaleString(),
+      currentStorageDelta: currentStorage.delta.toLocaleString(),
+      currentRamLabel: currentRam.label,
+      currentStorageLabel: currentStorage.label,
+      currentCalculatedTotal: unitTotal.toLocaleString(),
+      customQty: this.state.customQty,
+      incQty: () => this.setState(s => ({ customQty: s.customQty + 1 })),
+      decQty: () => this.setState(s => ({ customQty: Math.max(1, s.customQty - 1) })),
+
+      ramOptionCards: currentModel.ramOptions.map((opt, idx) => {
+        const selected = this.state.selectedRamIdx === idx;
+        return {
+          size: opt.size,
+          desc: opt.desc,
+          badgeText: opt.tag,
+          priceLabel: opt.delta === 0 ? "Standard Base Spec" : `+$${opt.delta.toLocaleString()} upgrade`,
+          borderColor: selected ? "#9BD1FF" : "rgba(237,235,228,.15)",
+          bgColor: selected ? "rgba(155,209,255,.1)" : "rgba(11,12,12,.4)",
+          titleColor: selected ? "#9BD1FF" : "#EDEBE4",
+          badgeBg: selected ? "rgba(155,209,255,.2)" : "rgba(237,235,228,.1)",
+          badgeColor: selected ? "#9BD1FF" : "rgba(237,235,228,.7)",
+          badgeBorder: selected ? "rgba(155,209,255,.4)" : "rgba(237,235,228,.2)",
+          priceColor: selected ? "#9BD1FF" : "rgba(237,235,228,.6)",
+          select: () => this.setState({ selectedRamIdx: idx })
+        };
+      }),
+
+      storageOptionCards: currentModel.storageOptions.map((opt, idx) => {
+        const selected = this.state.selectedStorageIdx === idx;
+        return {
+          size: opt.size,
+          desc: opt.desc,
+          badgeText: opt.tag,
+          priceLabel: opt.delta === 0 ? "Standard Base Spec" : `+$${opt.delta.toLocaleString()} upgrade`,
+          borderColor: selected ? "#9BD1FF" : "rgba(237,235,228,.15)",
+          bgColor: selected ? "rgba(155,209,255,.1)" : "rgba(11,12,12,.4)",
+          titleColor: selected ? "#9BD1FF" : "#EDEBE4",
+          badgeBg: selected ? "rgba(155,209,255,.2)" : "rgba(237,235,228,.1)",
+          badgeColor: selected ? "#9BD1FF" : "rgba(237,235,228,.7)",
+          badgeBorder: selected ? "rgba(155,209,255,.4)" : "rgba(237,235,228,.2)",
+          priceColor: selected ? "#9BD1FF" : "rgba(237,235,228,.6)",
+          select: () => this.setState({ selectedStorageIdx: idx })
+        };
+      }),
+
+      addToCart: () => this.handleAddToCart(currentModel, currentRam, currentStorage, unitTotal),
+
+      // Cart State & Drawer
+      isCartOpen: this.state.isCartOpen,
+      toggleCart: () => this.setState(s => ({ isCartOpen: !s.isCartOpen })),
+      closeCart: () => this.setState({ isCartOpen: false }),
+      cartCount: cartCount,
+      cartBadgeText: cartCount > 0 ? `${cartCount}` : "0",
+      hasCartItems: this.state.cart.length > 0,
+      isCartEmpty: this.state.cart.length === 0,
+      cartSubtotal: cartSubtotal.toLocaleString(),
+      navCustomizeFromCart: () => {
+        this.setState({ isCartOpen: false });
+        this.scrollToRef(this.customizeRef);
+      },
+      cartItemList: this.state.cart.map(item => ({
+        id: item.id,
+        modelName: item.modelName,
+        basePrice: item.basePrice.toLocaleString(),
+        ramLabel: item.ramLabel,
+        storageLabel: item.storageLabel,
+        unitPrice: item.unitPrice.toLocaleString(),
+        qty: item.qty,
+        lineTotal: (item.unitPrice * item.qty).toLocaleString(),
+        inc: () => this.updateCartQty(item.id, item.qty + 1),
+        dec: () => this.updateCartQty(item.id, item.qty - 1),
+        remove: () => this.removeFromCart(item.id),
+      })),
+
+      // Reservation Checkout
+      checkoutEmail: this.state.checkoutEmail,
+      checkoutOrg: this.state.checkoutOrg,
+      checkoutOrgDisplay: this.state.checkoutOrg.trim() || "your organization",
+      onCheckoutEmail: (e) => this.setState({ checkoutEmail: e.target.value, checkoutErr: "" }),
+      onCheckoutOrg: (e) => this.setState({ checkoutOrg: e.target.value, checkoutErr: "" }),
+      hasCheckoutErr: !!this.state.checkoutErr,
+      checkoutErr: this.state.checkoutErr,
+      notCheckoutDone: !this.state.checkoutDone,
+      checkoutDone: this.state.checkoutDone,
+      orderRef: this.state.orderRef,
+      copyBtnText: this.state.copiedRef ? "Copied ✓" : "Copy Reference",
+      copyOrderRef: () => this.handleCopyRef(),
+      resetReservation: () => this.handleResetReservation(),
+      submitReservation: () => this.handleCheckout(),
+
+      // Sectors & FAQ
       sectorCards: sectorData.map(([name, blurb], i) => ({ num: "0" + (i + 1), name, blurb, delay: (i % 3) * 90 })),
       faqs: faqData.map(([q, a], i) => ({
         q, a, delay: i * 60,
@@ -242,35 +881,127 @@ class Component extends DCLogic {
         icon: this.state.openFaq === i ? "−" : "+",
         toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i })),
       })),
-      email: this.state.email,
-      done: this.state.done,
-      notDone: !this.state.done,
-      formNote: this.state.err || (this.state.done ? "CONFIRMED · BATCH 01 · 2027" : "NO SPAM. ONE EMAIL WHEN YOUR BATCH OPENS."),
-      errColor: this.state.err ? "#B33A3A" : "rgba(11,12,12,.5)",
-      inputRef: this.inputRef,
-      productRef: this.productRef,
-      sectorsRef: this.sectorsRef,
-      faqRef: this.faqRef,
-      onEmail: (e) => this.setState({ email: e.target.value, err: "" }),
-      onKey: (e) => { if (e.key === "Enter") this.join(); },
-      join: () => this.join(),
-      navHome: () => this.scrollToY(0),
-      navProduct: () => this.scrollToRef(this.productRef),
-      navSectors: () => this.scrollToRef(this.sectorsRef),
-      navFaq: () => this.scrollToRef(this.faqRef),
-      navContact: () => this.scrollToRef(this.contactRef),
-      contactRef: this.contactRef,
     };
   }
+
+  handleAddToCart(currentModel, currentRam, currentStorage, unitPrice) {
+    const itemKey = `${currentModel.id}-${currentRam.size}-${currentStorage.size}`;
+    const existingIndex = this.state.cart.findIndex(i => i.id === itemKey);
+    let newCart = [...this.state.cart];
+
+    if (existingIndex > -1) {
+      newCart[existingIndex].qty += this.state.customQty;
+    } else {
+      newCart.push({
+        id: itemKey,
+        modelId: currentModel.id,
+        modelName: currentModel.name,
+        basePrice: currentModel.basePrice,
+        ramLabel: currentRam.label,
+        storageLabel: currentStorage.label,
+        unitPrice: unitPrice,
+        qty: this.state.customQty,
+      });
+    }
+
+    this.setState({ cart: newCart, isCartOpen: true, customQty: 1, checkoutDone: false, checkoutErr: "" });
+  }
+
+  updateCartQty(id, newQty) {
+    if (newQty <= 0) {
+      this.removeFromCart(id);
+    } else {
+      this.setState(s => ({
+        cart: s.cart.map(item => item.id === id ? { ...item, qty: newQty } : item)
+      }));
+    }
+  }
+
+  removeFromCart(id) {
+    this.setState(s => ({
+      cart: s.cart.filter(item => item.id !== id)
+    }));
+  }
+
+  handleCopyRef() {
+    if (this.state.orderRef && navigator.clipboard) {
+      navigator.clipboard.writeText(this.state.orderRef).catch(() => {});
+      this.setState({ copiedRef: true });
+      setTimeout(() => { this.setState({ copiedRef: false }); }, 2000);
+    }
+  }
+
+  handleResetReservation() {
+    this.setState({
+      checkoutDone: false,
+      checkoutErr: "",
+      cart: [],
+      checkoutEmail: "",
+      checkoutOrg: "",
+      orderRef: ""
+    });
+  }
+
+  handleCheckout() {
+    const email = this.state.checkoutEmail.trim();
+    const org = this.state.checkoutOrg.trim();
+    
+    if (!email) {
+      this.setState({ checkoutErr: "Please enter your work email." });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      this.setState({ checkoutErr: "Please enter a valid work email (e.g. name@organization.com)." });
+      return;
+    }
+    if (!org) {
+      this.setState({ checkoutErr: "Please provide your organization or firm name." });
+      return;
+    }
+
+    const refCode = "CAMRY-B01-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+    
+    // Save reservation to local storage for persistence
+    try {
+      const existing = JSON.parse(localStorage.getItem("camry-reservations") || "[]");
+      existing.push({
+        ref: refCode,
+        email,
+        org,
+        cart: this.state.cart,
+        ts: Date.now()
+      });
+      localStorage.setItem("camry-reservations", JSON.stringify(existing));
+    } catch (e) {}
+
+    // Send to backend API
+    fetch("/api/reserve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ref: refCode,
+        email,
+        org,
+        cart: this.state.cart,
+      })
+    }).catch(e => console.warn("Backend reservation notification:", e));
+
+    this.setState({ checkoutDone: true, orderRef: refCode, checkoutErr: "" });
+  }
+
   scrollToRef(ref) {
     const el = ref.current;
-    if (el) this.scrollToY(el.getBoundingClientRect().top + window.scrollY - 28);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   }
+
   scrollToY(y) {
-    if (this.lerp) { this.lerp.target = Math.max(0, Math.min(y, this.lerp.max())); this.lerp.start(); }
-    else window.scrollTo({ top: y, behavior: "smooth" });
+    window.scrollTo({ top: y, behavior: "smooth" });
   }
-  join() {
+
+  async join() {
     const email = this.state.email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ err: "ENTER A VALID EMAIL" }); return; }
     try {
@@ -279,7 +1010,17 @@ class Component extends DCLogic {
       localStorage.setItem("camry-waitlist", JSON.stringify(list));
     } catch (e) {}
     this.setState({ done: true, err: "" });
+    try {
+      await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+    } catch (e) {
+      console.warn("Backend waitlist submission error:", e);
+    }
   }
+
   componentDidMount() {
     if (this.props.reveals ?? true) {
       const ease = "cubic-bezier(.22,1,.36,1)";
@@ -302,34 +1043,10 @@ class Component extends DCLogic {
       els.forEach((el) => io.observe(el));
       this.io = io;
     }
-    if (this.props.smoothScroll ?? true) {
-      const lerp = {
-        target: window.scrollY, current: window.scrollY, raf: 0,
-        max: () => document.documentElement.scrollHeight - window.innerHeight,
-      };
-      const loop = () => {
-        lerp.current += (lerp.target - lerp.current) * 0.085;
-        if (Math.abs(lerp.target - lerp.current) < 0.4) { lerp.current = lerp.target; lerp.raf = 0; }
-        else lerp.raf = requestAnimationFrame(loop);
-        window.scrollTo(0, lerp.current);
-      };
-      lerp.start = () => { if (!lerp.raf) lerp.raf = requestAnimationFrame(loop); };
-      this.onWheel = (e) => {
-        if (e.ctrlKey) return;
-        e.preventDefault();
-        lerp.target = Math.max(0, Math.min(lerp.target + e.deltaY, lerp.max()));
-        if (!lerp.raf) lerp.raf = requestAnimationFrame(loop);
-      };
-      this.onScrollSync = () => { if (!lerp.raf) { lerp.target = window.scrollY; lerp.current = window.scrollY; } };
-      window.addEventListener("wheel", this.onWheel, { passive: false });
-      window.addEventListener("scroll", this.onScrollSync, { passive: true });
-      this.lerp = lerp;
-    }
   }
+
   componentWillUnmount() {
     if (this.io) this.io.disconnect();
-    if (this.onWheel) window.removeEventListener("wheel", this.onWheel);
-    if (this.onScrollSync) window.removeEventListener("scroll", this.onScrollSync);
   }
 }
 </script>
